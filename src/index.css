@@ -207,7 +207,7 @@ h3,
 .nav-links {
   display: none;
   align-items: center;
-  gap: 1.4rem;
+  gap: 1.05rem;
 }
 
 .nav-link {
@@ -787,6 +787,7 @@ h3,
 }
 
 .compare-table-wrap {
+  position: relative;
   margin-top: 1rem;
   overflow-x: auto;
   border: 1px solid rgba(37, 34, 31, 0.08);
@@ -803,6 +804,7 @@ h3,
 
 .compare-table th,
 .compare-table td {
+  position: relative;
   padding: 0.8rem 0.9rem;
   border-bottom: 1px solid rgba(37, 34, 31, 0.06);
   vertical-align: top;
@@ -830,6 +832,7 @@ h3,
 
 .sr-only {
   position: absolute;
+  left: 0;
   width: 1px;
   height: 1px;
   overflow: hidden;
@@ -880,6 +883,7 @@ html.js .reveal.is-visible {
 .pillar-grid,
 .step-grid,
 .work-grid,
+.website-grid,
 .diff-grid {
   display: grid;
   gap: 1rem;
@@ -1084,6 +1088,35 @@ html.js .reveal.is-visible {
   font-size: 1rem;
 }
 
+.price-scope {
+  margin: 0 0 0.7rem;
+  color: var(--espresso-soft);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+}
+
+.price-card.recommended .price-scope {
+  color: rgba(245, 241, 233, 0.78);
+}
+
+.price-highlight {
+  display: inline-flex;
+  align-self: flex-start;
+  margin: 0 0 0.85rem;
+  padding: 0.38rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(199, 127, 104, 0.16);
+  color: var(--terracotta-deep);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.price-card.recommended .price-highlight {
+  background: rgba(245, 241, 233, 0.12);
+  color: var(--cream-soft);
+}
+
 .price-summary {
   margin: 0 0 1rem;
   color: var(--espresso-soft);
@@ -1253,7 +1286,8 @@ html.js .reveal.is-visible {
 
   .pillar-grid,
   .step-grid,
-  .work-grid {
+  .work-grid,
+  .website-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -1276,7 +1310,8 @@ html.js .reveal.is-visible {
     grid-template-columns: repeat(4, 1fr);
   }
 
-  .work-grid {
+  .work-grid,
+  .website-grid {
     grid-template-columns: repeat(3, 1fr);
   }
 
@@ -1307,6 +1342,16 @@ html.js .reveal.is-visible {
 }
 
 @media (max-width: 759px) {
+  .compare-table {
+    min-width: 34rem;
+  }
+
+  .compare-table th,
+  .compare-table td {
+    padding: 0.7rem 0.65rem;
+    font-size: 0.82rem;
+  }
+
   .hero-visual,
   .hero-stage {
     min-height: 0;

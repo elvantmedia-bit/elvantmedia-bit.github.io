@@ -10,7 +10,8 @@ export function HowItWorks() {
           <p className="eyebrow">How it works</p>
           <h2>A quiet monthly rhythm, from first note to scheduled posts.</h2>
           <p className="lede">
-            Four clear steps. You stay in control of what represents your studio.
+            Four clear steps for Instagram. On Growth and Premium, the same approval rhythm covers
+            your studio website. You stay in control of what represents your studio.
           </p>
         </Reveal>
         <div className="step-grid">

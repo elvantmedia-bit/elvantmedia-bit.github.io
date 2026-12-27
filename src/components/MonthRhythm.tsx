@@ -22,6 +22,10 @@ const MONTH_ONE = [
     title: 'First 9-post grid',
     copy: 'On Growth and Premium, you see the opening month laid out together before anything is scheduled.',
   },
+  {
+    title: 'Custom studio website preview',
+    copy: 'On Growth and Premium, you preview the mobile-first studio website before launch, with links to your booking system, timetable, intro offer, and Instagram.',
+  },
 ] as const
 
 const ONGOING = [
@@ -48,6 +52,10 @@ const ONGOING = [
   {
     title: 'Monthly performance report',
     copy: 'Real month-over-month viewers/reach, followers, profile visits, and booking-link clicks.',
+  },
+  {
+    title: 'Monthly website updates',
+    copy: 'On Premium, workshops, seasonal offers, timetable details, and photos can be refreshed on the studio website each month.',
   },
 ] as const
 

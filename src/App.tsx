@@ -12,6 +12,7 @@ import { Nav } from './components/Nav'
 import { NextDrop } from './components/NextDrop'
 import { Pricing } from './components/Pricing'
 import { ProblemSolution } from './components/ProblemSolution'
+import { StudioWebsites } from './components/StudioWebsites'
 import { isStudioDemoHash, useHashRoute } from './hooks/useHashRoute'
 
 const StudioDemoPage = lazy(() =>
@@ -75,6 +76,7 @@ export default function App() {
       <main id="main">
         <Hero />
         <ProblemSolution />
+        <StudioWebsites />
         <HowItWorks />
         <MonthRhythm />
         <ExampleWork />

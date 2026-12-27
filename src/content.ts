@@ -9,6 +9,7 @@ export const LINKS = {
 
 export const NAV_LINKS = [
   { href: '#approach', label: 'Approach' },
+  { href: '#studio-websites', label: 'Websites' },
   { href: '#how-it-works', label: 'How it works' },
   { href: '#example-work', label: 'Example work' },
   { href: '#pricing', label: 'Pricing' },
@@ -34,6 +35,33 @@ export const PILLARS = [
   },
 ] as const
 
+export const WEBSITE_FEATURES = [
+  {
+    title: 'Mobile-first studio design',
+    copy: 'A calm, custom website shaped for phones first, so class details, the timetable, and the intro offer stay easy to find.',
+  },
+  {
+    title: 'Direct booking-system links',
+    copy: 'Buttons and pages wired straight to the studio’s existing booking system, such as Mindbody, Momence, or TeamUp.',
+  },
+  {
+    title: 'Synced with Instagram',
+    copy: 'The same studio voice, timetable, and offers appear on Instagram and on the website, so the two stay in step.',
+  },
+  {
+    title: '£0 setup fee',
+    copy: 'Growth and Premium include the custom studio website with no setup fee. One month to start, then rolling monthly.',
+  },
+  {
+    title: 'Preview before launch',
+    copy: 'You review the website before it goes live, the same way you approve Instagram content.',
+  },
+  {
+    title: 'Unlocked in Growth & Premium',
+    copy: 'Starter stays Instagram-only. The custom studio website is included from Growth (£275/month), with monthly updates on Premium.',
+  },
+] as const
+
 export const STEPS = [
   {
     number: '01',
@@ -43,12 +71,12 @@ export const STEPS = [
   {
     number: '02',
     title: 'We plan and create',
-    copy: 'We prepare your month of posts, captions, and hashtags for your review.',
+    copy: 'We prepare your month of posts, captions, and hashtags for your review. On Growth and Premium, we also prepare your studio website for preview.',
   },
   {
     number: '03',
     title: 'You review and approve',
-    copy: 'You look through the month and request any changes before scheduling.',
+    copy: 'You look through the month, and the website preview on Growth and Premium, then request any changes before scheduling or launch.',
   },
   {
     number: '04',
@@ -135,8 +163,11 @@ export const PACKAGES = [
     name: 'Starter',
     price: '£150',
     recommended: false,
+    scope: 'Instagram-only · website not included',
+    highlight: null,
     summary: '8 feed posts · 2 video scripts',
     features: [
+      'Instagram-only package — custom studio website is not included',
       'Custom studio brand kit (Month 1)',
       'Local discovery captions & hashtags',
       '5-minute monthly approval + Buffer auto-scheduling',
@@ -149,9 +180,14 @@ export const PACKAGES = [
     name: 'Growth',
     price: '£275',
     recommended: true,
+    scope: 'Instagram + custom studio website',
+    highlight: 'Custom studio website included',
     summary: '12 feed posts · 4 video scripts · 8 story frames · 1 campaign kit',
     features: [
-      'Everything in Starter, plus:',
+      'Starter Instagram features, plus:',
+      'Custom studio website included — mobile-first, wired to your existing booking system (e.g. Mindbody, Momence, TeamUp)',
+      'Website pages for timetable, intro offer, and Instagram, with a preview before launch',
+      '£0 setup fee for the studio website',
       'Free Month 1 Instagram profile & bio makeover (local search bio, matching Story Highlight covers, booking link-in-bio)',
       'Pinned “New Here?” 3-post welcome strip',
       'Full 9-post grid visual preview before approval',
@@ -165,9 +201,13 @@ export const PACKAGES = [
     name: 'Premium',
     price: '£450',
     recommended: false,
+    scope: 'Instagram + website, with monthly updates',
+    highlight: 'Custom studio website + monthly updates',
     summary: '20 feed posts · 8 video scripts · 16 story frames · 2 campaign kits',
     features: [
       'Everything in Growth, plus:',
+      'Custom studio website + monthly updates for workshops, seasonal offers, timetable, and photo refreshes',
+      'Full Instagram management alongside ongoing website care',
       'DM booking quick-reply pack (5 copy-paste scripts)',
       'Real 5-star Google reviews turned into posts',
       '“Meet the Teacher” & beginner spotlights',
@@ -182,12 +222,22 @@ export const PACKAGES = [
 export const FAQS = [
   {
     question: 'Do I approve everything?',
-    answer: 'Yes. Nothing is posted or scheduled without your approval.',
+    answer: 'Yes. Nothing is posted, scheduled, or launched on a studio website without your approval.',
+  },
+  {
+    question: 'Is a website included in every package?',
+    answer:
+      'Starter (£150/month) is Instagram-only, so a custom studio website is not included. Growth (£275/month) and Premium (£450/month) include a custom, mobile-first studio website with £0 setup fee. Premium also includes monthly website updates.',
+  },
+  {
+    question: 'Do you replace our booking system?',
+    answer:
+      'No. On Growth and Premium, the studio website links straight to the booking system you already use, such as Mindbody, Momence, or TeamUp, along with your timetable, intro offer, and Instagram.',
   },
   {
     question: 'Is there a contract?',
     answer:
-      'You start with one month, then it continues rolling monthly. After the first month, you can cancel with 30 days’ written notice.',
+      'You start with one month, then it continues rolling monthly. After the first month, you can cancel with 30 days’ written notice. There is no setup fee.',
   },
   {
     question: 'Do you post for us?',

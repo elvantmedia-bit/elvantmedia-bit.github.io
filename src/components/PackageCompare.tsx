@@ -1,6 +1,13 @@
 import { useState } from 'react'
 
 const ROWS = [
+  { feature: 'Instagram management', starter: 'Included', growth: 'Included', premium: 'Included' },
+  { feature: 'Custom studio website', starter: 'Not included', growth: 'Included', premium: 'Included' },
+  { feature: 'Website booking-system links', starter: '—', growth: 'Included', premium: 'Included' },
+  { feature: 'Website timetable, intro offer & Instagram', starter: '—', growth: 'Included', premium: 'Included' },
+  { feature: 'Website preview before launch', starter: '—', growth: 'Included', premium: 'Included' },
+  { feature: 'Monthly website updates', starter: '—', growth: '—', premium: 'Included' },
+  { feature: '£0 setup fee', starter: 'Included', growth: 'Included', premium: 'Included' },
   { feature: 'Feed posts', starter: '8', growth: '12', premium: '20' },
   { feature: 'Video scripts', starter: '2', growth: '4', premium: '8' },
   { feature: 'Story frames', starter: '—', growth: '8', premium: '16' },
@@ -34,6 +41,9 @@ function renderCell(value: string) {
         <span className="sr-only">Included</span>
       </span>
     )
+  }
+  if (value === 'Not included') {
+    return <span className="compare-no">Not included</span>
   }
   if (value === '—') {
     return (

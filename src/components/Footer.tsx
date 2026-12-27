@@ -13,7 +13,7 @@ export function Footer() {
             Privacy notice
           </a>
         </div>
-        <p>© 2026 Elvant Media · Social media for independent Pilates & yoga studios · UK-wide</p>
+        <p>© 2026 Elvant Media · Instagram & studio websites for independent Pilates & yoga studios · UK-wide</p>
       </div>
     </footer>
   )

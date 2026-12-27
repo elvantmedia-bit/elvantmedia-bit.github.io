@@ -1,6 +1,6 @@
 # Elvant Media
 
-A static marketing website for Elvant Media, a UK social media content studio for independent Pilates and yoga studios.
+A static marketing website for Elvant Media, a UK Instagram and studio-website studio for independent Pilates and yoga studios. Starter is Instagram-only. Growth and Premium include a custom studio website.
 
 This site is ready to host on GitHub Pages after the content has been reviewed and approved. Do not enable a public Pages deployment until that approval is given.
 

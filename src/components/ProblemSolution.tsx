@@ -11,10 +11,11 @@ export function ProblemSolution() {
           <div className="split problem-copy">
             <h2>Running a studio is already a full-time job.</h2>
             <div>
-              <h2 className="italic-accent">Consider your content taken care of.</h2>
+              <h2 className="italic-accent">Consider Instagram, and your website, taken care of.</h2>
               <p className="lede">
-                Elvant Media plans, designs, and prepares social content for independent Pilates and
-                yoga studios, then waits for your approval before anything is scheduled.
+                Elvant Media plans, designs, and prepares Instagram content for independent Pilates
+                and yoga studios. From Growth, that includes a custom studio website. Nothing is
+                scheduled or launched without your approval.
               </p>
             </div>
           </div>
