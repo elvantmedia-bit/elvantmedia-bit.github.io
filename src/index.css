@@ -787,6 +787,7 @@ h3,
 }
 
 .compare-table-wrap {
+  position: relative;
   margin-top: 1rem;
   overflow-x: auto;
   border: 1px solid rgba(37, 34, 31, 0.08);
@@ -803,6 +804,7 @@ h3,
 
 .compare-table th,
 .compare-table td {
+  position: relative;
   padding: 0.8rem 0.9rem;
   border-bottom: 1px solid rgba(37, 34, 31, 0.06);
   vertical-align: top;
@@ -830,6 +832,7 @@ h3,
 
 .sr-only {
   position: absolute;
+  left: 0;
   width: 1px;
   height: 1px;
   overflow: hidden;
@@ -1339,6 +1342,16 @@ html.js .reveal.is-visible {
 }
 
 @media (max-width: 759px) {
+  .compare-table {
+    min-width: 34rem;
+  }
+
+  .compare-table th,
+  .compare-table td {
+    padding: 0.7rem 0.65rem;
+    font-size: 0.82rem;
+  }
+
   .hero-visual,
   .hero-stage {
     min-height: 0;

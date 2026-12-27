@@ -13,7 +13,7 @@ export const RELEASES_FALLBACK: ReleaseItem[] = [
     tagline:
       'A mobile-first studio website wired to your booking system, timetable, intro offer, and Instagram. Included in Growth & Premium, with £0 setup fee.',
     type: 'feature',
-    releaseAt: '2026-12-28T08:00:00Z',
+    releaseAt: '2026-12-27T08:00:00Z',
   },
   {
     title: 'Free Month 1 Instagram Profile Makeover',
