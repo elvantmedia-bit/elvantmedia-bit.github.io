@@ -58,7 +58,7 @@ export function Hero() {
     <section className="hero" id="top">
       <div className="wrap hero-grid">
         <div>
-          <p className="eyebrow">Social media for Pilates & yoga studios · UK-wide</p>
+          <p className="eyebrow">Instagram & studio websites · Pilates & yoga · UK-wide</p>
           <h1>
             Your studio
             <br />
@@ -66,11 +66,11 @@ export function Hero() {
             <br />
             <span className="italic-accent">beautiful</span>
             <br />
-            social presence.
+            Instagram and website.
           </h1>
           <p className="lede">
-            Thoughtfully designed social media content for independent Pilates and yoga studios.
-            Created for your studio. Approved by you.
+            Instagram management for independent Pilates and yoga studios, with a custom studio
+            website from Growth (£275/month). Created for your studio. Approved by you.
           </p>
           <div className="hero-actions">
             <a className="btn btn-primary" href={LINKS.enquiry} target="_blank" rel="noreferrer">

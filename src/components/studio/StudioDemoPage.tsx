@@ -36,7 +36,7 @@ export function StudioDemoPage() {
     document.title = 'Example studio demo · Elvant Media'
     window.scrollTo(0, 0)
     return () => {
-      document.title = 'Elvant Media · Social media for Pilates & yoga studios'
+      document.title = 'Elvant Media · Instagram & studio websites for Pilates & yoga studios'
     }
   }, [])
 

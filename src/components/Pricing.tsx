@@ -12,7 +12,10 @@ export function Pricing() {
           <h2>
             Simple monthly <span className="italic-accent">packages.</span>
           </h2>
-          <p className="lede">No setup fee. One month to start, then rolling monthly with 30 days&apos; notice.</p>
+          <p className="lede">
+            Starter is Instagram-only. Growth and Premium include a custom studio website. No setup
+            fee. One month to start, then rolling monthly with 30 days&apos; notice.
+          </p>
         </Reveal>
         <div className="price-grid">
           {PACKAGES.map((pack) => (
@@ -24,6 +27,8 @@ export function Pricing() {
                   <p className="price">
                     {pack.price} <span>/month</span>
                   </p>
+                  <p className="price-scope">{pack.scope}</p>
+                  {pack.highlight ? <p className="price-highlight">{pack.highlight}</p> : null}
                   <p className="price-summary">{pack.summary}</p>
                   <ul>
                     {pack.features.map((feature) => (
