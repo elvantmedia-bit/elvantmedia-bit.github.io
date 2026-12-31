@@ -34,8 +34,21 @@ export function useReveal<T extends HTMLElement>() {
       { threshold: 0.08, rootMargin: '0px 0px -4% 0px' },
     )
 
+    const onScroll = () => {
+      if (showIfVisible()) {
+        observer.disconnect()
+        window.removeEventListener('scroll', onScroll)
+      }
+    }
+
     observer.observe(node)
-    return () => observer.disconnect()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    const timers = [120, 480, 1100].map((delay) => window.setTimeout(onScroll, delay))
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', onScroll)
+      timers.forEach((timer) => window.clearTimeout(timer))
+    }
   }, [])
 
   return ref

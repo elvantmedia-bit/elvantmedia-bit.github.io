@@ -8,17 +8,13 @@ export function Closing() {
         <Reveal>
           <div className="closing-panel">
             <p className="eyebrow">Start here</p>
-            <h2>Let&apos;s make your studio stand out.</h2>
-            <p>
-              Tell us a little about your studio and we will take it from there. Instagram on every
-              package, with a custom studio website from Growth. Created for your studio. Approved by
-              you.
-            </p>
+            <h2>Your next website starts here.</h2>
+            <p>Show us your studio. We’ll show you what’s possible.</p>
             <div className="closing-actions">
               <a className="btn btn-light" href={LINKS.enquiry} target="_blank" rel="noreferrer">
-                Start a conversation
+                Get your free website preview
               </a>
-              <a className="btn btn-secondary" href={LINKS.email} style={{ color: '#faf7f2', borderColor: 'rgba(250,247,242,0.35)' }}>
+              <a className="btn btn-ghost-light" href={LINKS.email}>
                 {LINKS.emailLabel}
               </a>
             </div>

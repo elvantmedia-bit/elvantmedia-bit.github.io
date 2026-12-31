@@ -22,13 +22,21 @@ export function FAQ() {
                     className="faq-trigger"
                     type="button"
                     aria-expanded={isOpen}
+                    aria-controls={`faq-panel-${index}`}
+                    id={`faq-trigger-${index}`}
                     onClick={() => setOpen(isOpen ? -1 : index)}
                   >
                     <span>{item.question}</span>
                     <span aria-hidden="true">{isOpen ? '–' : '+'}</span>
                   </button>
                 </h3>
-                <div className="faq-panel">
+                <div
+                  className="faq-panel"
+                  id={`faq-panel-${index}`}
+                  role="region"
+                  aria-labelledby={`faq-trigger-${index}`}
+                  hidden={!isOpen}
+                >
                   <p>{item.answer}</p>
                 </div>
               </article>

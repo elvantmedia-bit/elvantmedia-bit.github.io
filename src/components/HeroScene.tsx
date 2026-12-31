@@ -1,122 +1,78 @@
-import { Float } from '@react-three/drei'
+import { ContactShadows, Float } from '@react-three/drei'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 
-type CeramicProps = {
-  color: string
-  roughness?: number
-}
-
-function useCeramicMaterial({ color, roughness = 0.28 }: CeramicProps) {
+function useCeramic(color: string, roughness = 0.26) {
   return useMemo(
     () =>
       new THREE.MeshPhysicalMaterial({
         color,
         roughness,
-        metalness: 0.04,
-        clearcoat: 0.78,
-        clearcoatRoughness: 0.2,
-        sheen: 0.4,
+        metalness: 0.08,
+        clearcoat: 0.85,
+        clearcoatRoughness: 0.18,
+        sheen: 0.28,
         sheenColor: new THREE.Color('#f7f1e6'),
       }),
     [color, roughness],
   )
 }
 
-function CeramicTorus({
-  color,
-  args,
-  position,
-  rotation,
-}: {
-  color: string
-  args: [number, number, number, number]
-  position: [number, number, number]
-  rotation: [number, number, number]
-}) {
-  const material = useCeramicMaterial({ color })
-  return (
-    <mesh position={position} rotation={rotation} material={material} castShadow>
-      <torusGeometry args={args} />
-    </mesh>
-  )
-}
-
-function CeramicOrb({
-  color,
-  position,
-  scale,
-}: {
-  color: string
-  position: [number, number, number]
-  scale: number
-}) {
-  const material = useCeramicMaterial({ color, roughness: 0.22 })
-  return (
-    <mesh position={position} scale={scale} material={material}>
-      <sphereGeometry args={[1, 48, 48]} />
-    </mesh>
-  )
-}
-
-function CeramicArch() {
-  const material = useCeramicMaterial({ color: '#efe6d8', roughness: 0.32 })
-  return (
-    <mesh position={[1.55, -0.15, -0.8]} rotation={[0.2, -0.5, 0.15]} material={material}>
-      <torusGeometry args={[1.15, 0.13, 28, 80, Math.PI]} />
-    </mesh>
-  )
-}
-
-function PointerRig({ reduced }: { reduced: boolean }) {
+function Pavilion({ reduced }: { reduced: boolean }) {
   const group = useRef<THREE.Group>(null)
   const { pointer } = useThree()
+  const stone = useCeramic('#e4d8c8', 0.32)
+  const sage = useCeramic('#8fa58a', 0.24)
+  const clay = useCeramic('#c77f68', 0.22)
+  const cream = useCeramic('#f4ece1', 0.3)
+  const ink = useCeramic('#2a2622', 0.38)
 
   useFrame((_, delta) => {
     if (!group.current) return
-    const targetX = reduced ? 0.08 : pointer.y * 0.16
-    const targetY = reduced ? -0.18 : pointer.x * 0.26 - 0.12
-    group.current.rotation.x = THREE.MathUtils.damp(group.current.rotation.x, targetX, 3.4, delta)
-    group.current.rotation.y = THREE.MathUtils.damp(group.current.rotation.y, targetY, 3.4, delta)
+    const targetX = reduced ? 0.06 : pointer.y * 0.14
+    const targetY = reduced ? -0.12 : pointer.x * 0.24 - 0.08
+    group.current.rotation.x = THREE.MathUtils.damp(group.current.rotation.x, targetX, 3.2, delta)
+    group.current.rotation.y = THREE.MathUtils.damp(group.current.rotation.y, targetY, 3.2, delta)
   })
 
   return (
-    <group ref={group}>
-      <Float speed={reduced ? 0 : 1.15} rotationIntensity={reduced ? 0 : 0.25} floatIntensity={reduced ? 0 : 0.55}>
-        <CeramicTorus
-          color="#c7d2c1"
-          args={[1.18, 0.16, 32, 80]}
-          position={[-1.35, 0.55, -0.4]}
-          rotation={[1.15, 0.35, 0.2]}
-        />
+    <group ref={group} position={[0.08, -0.08, 0]}>
+      <mesh position={[0, -1.38, -0.35]} rotation={[-Math.PI / 2, 0, 0]} material={stone} receiveShadow>
+        <cylinderGeometry args={[1.42, 1.52, 0.08, 56]} />
+      </mesh>
+      <Float speed={reduced ? 0 : 0.85} rotationIntensity={reduced ? 0 : 0.12} floatIntensity={reduced ? 0 : 0.28}>
+        <mesh position={[-1.38, 0.28, -0.55]} rotation={[0.18, 0.55, 0.12]} material={sage} castShadow>
+          <torusGeometry args={[0.92, 0.13, 28, 96, Math.PI * 1.22]} />
+        </mesh>
       </Float>
-      <Float speed={reduced ? 0 : 1.35} rotationIntensity={reduced ? 0 : 0.3} floatIntensity={reduced ? 0 : 0.7}>
-        <CeramicTorus
-          color="#c77f68"
-          args={[0.72, 0.12, 28, 72]}
-          position={[1.45, 0.95, 0.15]}
-          rotation={[0.7, -0.4, 0.5]}
-        />
+      <Float speed={reduced ? 0 : 1.05} rotationIntensity={reduced ? 0 : 0.2} floatIntensity={reduced ? 0 : 0.38}>
+        <mesh position={[1.42, 0.62, -0.15]} rotation={[0.92, -0.38, 0.28]} material={clay} castShadow>
+          <torusGeometry args={[0.58, 0.1, 24, 84]} />
+        </mesh>
       </Float>
-      <Float speed={reduced ? 0 : 0.95} rotationIntensity={reduced ? 0 : 0.18} floatIntensity={reduced ? 0 : 0.45}>
-        <CeramicTorus
-          color="#f3eadc"
-          args={[0.92, 0.1, 28, 72]}
-          position={[0.15, -1.15, -0.2]}
-          rotation={[1.4, 0.2, -0.3]}
-        />
+      <Float speed={reduced ? 0 : 0.92} rotationIntensity={reduced ? 0 : 0.16} floatIntensity={reduced ? 0 : 0.26}>
+        <mesh position={[1.22, -0.68, -0.85]} rotation={[1.2, 0.2, -0.3]} material={cream} castShadow>
+          <torusGeometry args={[0.38, 0.07, 18, 56]} />
+        </mesh>
       </Float>
-      <Float speed={reduced ? 0 : 1.05} rotationIntensity={reduced ? 0 : 0.2} floatIntensity={reduced ? 0 : 0.5}>
-        <CeramicArch />
+      <Float speed={reduced ? 0 : 1.12} floatIntensity={reduced ? 0 : 0.42}>
+        <mesh position={[-1.48, -0.72, 0.15]} material={clay} castShadow>
+          <sphereGeometry args={[0.16, 32, 32]} />
+        </mesh>
       </Float>
-      <Float speed={reduced ? 0 : 1.4} floatIntensity={reduced ? 0 : 0.8}>
-        <CeramicOrb color="#d7c2b4" position={[-1.7, -0.85, 0.35]} scale={0.22} />
+      <Float speed={reduced ? 0 : 0.98} floatIntensity={reduced ? 0 : 0.34}>
+        <mesh position={[1.58, -0.38, 0.22]} material={sage} castShadow>
+          <sphereGeometry args={[0.13, 32, 32]} />
+        </mesh>
       </Float>
-      <Float speed={reduced ? 0 : 1.2} floatIntensity={reduced ? 0 : 0.65}>
-        <CeramicOrb color="#c7d2c1" position={[1.85, -0.55, 0.5]} scale={0.16} />
+      <Float speed={reduced ? 0 : 0.76} rotationIntensity={reduced ? 0 : 0.1} floatIntensity={reduced ? 0 : 0.2}>
+        <mesh position={[-0.08, 1.12, -1.15]} rotation={[0.2, 0.4, 0.1]} material={ink} castShadow>
+          <boxGeometry args={[0.62, 0.07, 0.07]} />
+        </mesh>
       </Float>
+      <ContactShadows position={[0, -1.48, 0]} opacity={0.26} scale={8.4} blur={2.5} far={3.4} />
     </group>
   )
 }
@@ -124,11 +80,11 @@ function PointerRig({ reduced }: { reduced: boolean }) {
 function StudioLights() {
   return (
     <>
-      <ambientLight intensity={0.78} color="#f7f1e6" />
-      <hemisphereLight args={['#fff8ee', '#c7d2c1', 0.58]} />
-      <directionalLight position={[4.4, 5.2, 3.2]} intensity={1.4} color="#fff4e4" />
-      <directionalLight position={[-3.6, 1.4, 2.2]} intensity={0.42} color="#e8cfc4" />
-      <pointLight position={[1.2, -1.5, 2.6]} intensity={0.5} color="#c77f68" />
+      <ambientLight intensity={0.62} color="#f7f1e6" />
+      <hemisphereLight args={['#fff8ee', '#8fa58a', 0.5]} />
+      <directionalLight position={[4.2, 5.4, 3.1]} intensity={1.55} color="#fff4e4" castShadow />
+      <directionalLight position={[-3.4, 1.2, 2.1]} intensity={0.48} color="#e8cfc4" />
+      <pointLight position={[1.1, -1.4, 2.5]} intensity={0.55} color="#c77f68" />
     </>
   )
 }
@@ -162,13 +118,14 @@ export function HeroScene() {
   return (
     <div ref={host} className="hero-canvas" aria-hidden="true">
       <Canvas
-        camera={{ position: [0, 0.1, compact ? 7.4 : 6.3], fov: 38 }}
-        dpr={compact ? [1, 1.25] : [1, 1.6]}
+        shadows
+        camera={{ position: [0, 0.08, compact ? 8.2 : 7.15], fov: compact ? 38 : 36 }}
+        dpr={compact ? [1, 1.2] : [1, 1.55]}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
         frameloop={visible ? (reduced ? 'demand' : 'always') : 'never'}
       >
         <StudioLights />
-        <PointerRig reduced={reduced} />
+        <Pavilion reduced={reduced} />
       </Canvas>
     </div>
   )

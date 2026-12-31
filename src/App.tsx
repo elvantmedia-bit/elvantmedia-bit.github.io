@@ -1,18 +1,16 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { Closing } from './components/Closing'
-import { Different } from './components/Different'
-import { ExampleWork } from './components/ExampleWork'
+import { Experience } from './components/Experience'
 import { FAQ } from './components/FAQ'
 import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
 import { HowItWorks } from './components/HowItWorks'
-import { InstagramFeed } from './components/InstagramFeed'
-import { MonthRhythm } from './components/MonthRhythm'
+import { MobileCta } from './components/MobileCta'
 import { Nav } from './components/Nav'
-import { NextDrop } from './components/NextDrop'
 import { Pricing } from './components/Pricing'
-import { ProblemSolution } from './components/ProblemSolution'
-import { StudioWebsites } from './components/StudioWebsites'
+import { Problem } from './components/Problem'
+import { Services } from './components/Services'
+import { WhyElvant } from './components/WhyElvant'
 import { isStudioDemoHash, useHashRoute } from './hooks/useHashRoute'
 
 const StudioDemoPage = lazy(() =>
@@ -31,7 +29,9 @@ export default function App() {
       return
     }
     const frame = window.requestAnimationFrame(() => {
-      document.getElementById(id)?.scrollIntoView()
+      document.body.style.overflow = ''
+      document.getElementById(id)?.scrollIntoView({ behavior: 'instant', block: 'start' })
+      window.dispatchEvent(new Event('scroll'))
     })
     return () => window.cancelAnimationFrame(frame)
   }, [demo, hash])
@@ -72,21 +72,19 @@ export default function App() {
       </a>
       <div className="grain" aria-hidden="true" />
       <Nav />
-      <NextDrop />
       <main id="main">
         <Hero />
-        <ProblemSolution />
-        <StudioWebsites />
+        <Problem />
+        <Services />
+        <Experience />
         <HowItWorks />
-        <MonthRhythm />
-        <ExampleWork />
-        <InstagramFeed />
-        <Different />
         <Pricing />
+        <WhyElvant />
         <FAQ />
         <Closing />
       </main>
       <Footer />
+      <MobileCta />
     </>
   )
 }

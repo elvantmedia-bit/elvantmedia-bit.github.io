@@ -2,8 +2,7 @@ import { Float } from '@react-three/drei'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
-import type { StudioTheme } from '../PhonePreview'
-import type { FeedMode } from '../../data/studioDemo'
+import type { FeedMode, StudioTheme } from '../../data/studioDemo'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 
 const THEME_LIGHTS: Record<
@@ -85,27 +84,27 @@ function PointerRig({
   return (
     <group ref={group}>
       <Float speed={reduced ? 0 : 1.1} rotationIntensity={reduced ? 0 : 0.22} floatIntensity={reduced ? 0 : 0.5}>
-        <mesh position={[-2.4, 0.7, -1.1]} rotation={[1.1, 0.3, 0.2]} material={torusA}>
-          <torusGeometry args={[1.35, 0.16, 28, 72]} />
+        <mesh position={[2.55, 1.85, -1.9]} rotation={[1.1, 0.3, 0.2]} material={torusA}>
+          <torusGeometry args={[1.05, 0.13, 28, 72]} />
         </mesh>
       </Float>
       <Float speed={reduced ? 0 : 1.3} rotationIntensity={reduced ? 0 : 0.28} floatIntensity={reduced ? 0 : 0.65}>
-        <mesh position={[2.5, 1.05, -0.4]} rotation={[0.7, -0.45, 0.4]} material={torusB}>
-          <torusGeometry args={[0.82, 0.12, 24, 64]} />
+        <mesh position={[4.15, 0.15, -1.3]} rotation={[0.7, -0.45, 0.4]} material={torusB}>
+          <torusGeometry args={[0.72, 0.1, 24, 64]} />
         </mesh>
       </Float>
       <Float speed={reduced ? 0 : 0.9} rotationIntensity={reduced ? 0 : 0.16} floatIntensity={reduced ? 0 : 0.4}>
-        <mesh position={[0.2, -1.7, -0.8]} rotation={[1.35, 0.15, -0.25]} material={torusC}>
-          <torusGeometry args={[1.05, 0.11, 24, 64]} />
+        <mesh position={[3.2, -2.15, -1.6]} rotation={[1.35, 0.15, -0.25]} material={torusC}>
+          <torusGeometry args={[0.88, 0.1, 24, 64]} />
         </mesh>
       </Float>
       <Float speed={reduced ? 0 : 1.2} floatIntensity={reduced ? 0 : 0.7}>
-        <mesh position={[-2.6, -1.2, 0.2]} scale={0.28} material={orb}>
+        <mesh position={[3.85, -2.35, -1.15]} scale={0.22} material={orb}>
           <sphereGeometry args={[1, 32, 32]} />
         </mesh>
       </Float>
       <Float speed={reduced ? 0 : 1.15} floatIntensity={reduced ? 0 : 0.55}>
-        <mesh position={[2.7, -0.9, 0.3]} scale={0.18} material={torusA}>
+        <mesh position={[4.35, -1.15, -0.5]} scale={0.15} material={torusA}>
           <sphereGeometry args={[1, 32, 32]} />
         </mesh>
       </Float>
