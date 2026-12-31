@@ -11,23 +11,18 @@ import { Pricing } from './components/Pricing'
 import { Problem } from './components/Problem'
 import { Services } from './components/Services'
 import { WhyElvant } from './components/WhyElvant'
-import { isStudioDemoHash, isTermsHash, useHashRoute } from './hooks/useHashRoute'
+import { isStudioDemoHash, useHashRoute } from './hooks/useHashRoute'
 
 const StudioDemoPage = lazy(() =>
   import('./components/studio/StudioDemoPage').then((module) => ({ default: module.StudioDemoPage })),
 )
 
-const TermsPage = lazy(() =>
-  import('./components/TermsPage').then((module) => ({ default: module.TermsPage })),
-)
-
 export default function App() {
   const hash = useHashRoute()
   const demo = isStudioDemoHash(hash)
-  const terms = isTermsHash(hash)
 
   useEffect(() => {
-    if (demo || terms) return
+    if (demo) return
     const id = hash.replace('#', '')
     if (!id) {
       window.scrollTo(0, 0)
@@ -39,7 +34,7 @@ export default function App() {
       window.dispatchEvent(new Event('scroll'))
     })
     return () => window.cancelAnimationFrame(frame)
-  }, [demo, hash, terms])
+  }, [demo, hash])
 
   if (demo) {
     return (
@@ -65,27 +60,6 @@ export default function App() {
           }
         >
           <StudioDemoPage />
-        </Suspense>
-      </>
-    )
-  }
-
-  if (terms) {
-    return (
-      <>
-        <a
-          className="skip-link"
-          href="#terms"
-          onClick={(event) => {
-            event.preventDefault()
-            document.getElementById('main')?.focus()
-          }}
-        >
-          Skip to content
-        </a>
-        <div className="grain" aria-hidden="true" />
-        <Suspense fallback={<p className="wrap" style={{ padding: '4rem 0' }}>Opening draft terms…</p>}>
-          <TermsPage />
         </Suspense>
       </>
     )

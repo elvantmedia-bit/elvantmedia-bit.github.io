@@ -5,7 +5,6 @@ export const LINKS = {
   emailLabel: 'elvantmedia@gmail.com',
   instagram: 'https://www.instagram.com/elvantmedia2026/',
   instagramLabel: '@elvantmedia2026',
-  terms: '#terms',
 } as const
 
 export const NAV_LINKS = [

@@ -1281,42 +1281,6 @@ button.preview-cta {
   display: none;
 }
 
-.legal-page {
-  padding: 3rem 0 5rem;
-}
-
-.legal-back {
-  display: inline-flex;
-  margin-bottom: 1.5rem;
-}
-
-.legal-page .eyebrow {
-  display: flex;
-}
-
-.legal-page h1 {
-  margin: 0 0 0.8rem;
-  font-size: clamp(2.2rem, 5vw, 3.6rem);
-}
-
-.draft-banner {
-  margin: 1.2rem 0 1.6rem;
-  padding: 0.9rem 1rem;
-  border: 1px solid var(--terracotta);
-  background: rgba(199, 127, 104, 0.12);
-}
-
-.legal-page h2 {
-  margin: 1.6rem 0 0.5rem;
-  font-size: 1.4rem;
-}
-
-.legal-page p,
-.legal-page li {
-  color: var(--espresso-soft);
-  line-height: 1.65;
-}
-
 .sr-only {
   position: absolute;
   left: 0;

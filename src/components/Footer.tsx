@@ -39,7 +39,6 @@ export function Footer() {
             <a href={LINKS.privacy} target="_blank" rel="noreferrer">
               Privacy policy
             </a>
-            <a href={LINKS.terms}>Terms and conditions</a>
           </div>
         </div>
         <p className="footer-legal">

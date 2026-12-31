@@ -2,7 +2,7 @@
 
 A static marketing website for Elvant Media, a website studio for independent UK Pilates and yoga studios.
 
-This site is ready to host on GitHub Pages after the content has been reviewed and approved. Do not enable a public Pages deployment until that approval is given.
+This is the public Elvant Media marketing site, hosted on GitHub Pages.
 
 ## Local preview
 
@@ -23,7 +23,8 @@ The production files are written to `dist/`. Vite is configured with `base: './'
 Hash routes keep extra pages on the same static site:
 
 - `#studio-demo` — fictional 3D studio website demonstration
-- `#terms` — draft terms and conditions for owner review
+
+Draft terms for later owner review are kept in `docs/draft-terms.md`. They are not published on the website.
 
 ## Updating live content
 
@@ -52,13 +53,7 @@ Until a token is added, update `public/data/instagram-feed.json` by hand.
 
 The workflow in `.github/workflows/deploy.yml` builds the static site and deploys it with GitHub Pages when changes land on `main`, or when the workflow is run manually.
 
-Before the first public deploy:
-
-1. Review the built site and screenshots.
-2. Confirm every enquiry, privacy, email, Instagram, and terms link.
-3. Review the draft terms and conditions.
-4. Enable GitHub Pages with **GitHub Actions** as the source.
-5. Merge to `main` only after the content is approved.
+GitHub Pages is served from the **GitHub Actions** workflow. A merge to `main` builds and deploys the site.
 
 ## Links used on the site
 
