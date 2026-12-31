@@ -1,13 +1,8 @@
-import { lazy, Suspense, useEffect, useRef, useState, type PointerEvent } from 'react'
-import { LINKS, REPORT_METRICS } from '../content'
+import { lazy, Suspense, useRef, useState, type PointerEvent } from 'react'
+import { LINKS } from '../content'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
-import { PhonePreview, type StudioTheme } from './PhonePreview'
-
-const THEMES: { id: StudioTheme; label: string }[] = [
-  { id: 'reformer', label: 'Warm Reformer' },
-  { id: 'botanical', label: 'Botanical Yoga' },
-  { id: 'loft', label: 'Minimalist Loft' },
-]
+import { CanvasGuard } from './CanvasGuard'
+import { StudioSitePreview } from './StudioSitePreview'
 
 const HeroScene = lazy(() =>
   import('./HeroScene').then((module) => ({ default: module.HeroScene })),
@@ -17,19 +12,6 @@ export function Hero() {
   const reduced = usePrefersReducedMotion()
   const stage = useRef<HTMLDivElement>(null)
   const [tilt, setTilt] = useState({ x: 0, y: 0 })
-  const [scrollShift, setScrollShift] = useState(0)
-  const [theme, setTheme] = useState<StudioTheme>('reformer')
-
-  useEffect(() => {
-    if (reduced) return
-    const onScroll = () => {
-      const y = Math.min(window.scrollY, 420)
-      setScrollShift(y * 0.04)
-    }
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [reduced])
 
   function handleMove(event: PointerEvent<HTMLDivElement>) {
     if (reduced || event.pointerType === 'touch' || !stage.current) return
@@ -40,98 +22,65 @@ export function Hero() {
     })
   }
 
-  function handleLeave() {
-    setTilt({ x: 0, y: 0 })
-  }
-
-  const phoneTransform = reduced
+  const deviceTransform = reduced
     ? undefined
-    : `rotateY(${tilt.x * 16}deg) rotateX(${-tilt.y * 12}deg) translateY(${scrollShift}px)`
-  const reportTransform = reduced
-    ? undefined
-    : `translate3d(${tilt.x * -18}px, ${tilt.y * -12 - scrollShift * 0.4}px, 30px)`
-  const approvalTransform = reduced
-    ? undefined
-    : `translate3d(${tilt.x * 16}px, ${tilt.y * 10 + scrollShift * 0.25}px, 40px)`
+    : `rotateY(${tilt.x * 14}deg) rotateX(${-tilt.y * 10}deg)`
 
   return (
     <section className="hero" id="top">
       <div className="wrap hero-grid">
         <div>
-          <p className="eyebrow">Instagram & studio websites · Pilates & yoga · UK-wide</p>
+          <p className="eyebrow">Website studio · Pilates & yoga · UK</p>
           <h1>
-            Your studio
+            Websites that move
             <br />
-            deserves a
-            <br />
-            <span className="italic-accent">beautiful</span>
-            <br />
-            Instagram and website.
+            your studio <span className="italic-accent">forward.</span>
           </h1>
           <p className="lede">
-            Instagram management for independent Pilates and yoga studios, with a custom studio
-            website from Growth (£275/month). Created for your studio. Approved by you.
+            Elvant Media builds websites for independent Pilates and yoga studios. Clear timetables,
+            a visible intro offer, and a simple path into the booking system you already use.
           </p>
           <div className="hero-actions">
             <a className="btn btn-primary" href={LINKS.enquiry} target="_blank" rel="noreferrer">
-              Start a conversation
+              Get your free website preview
             </a>
-            <a className="btn btn-secondary" href="#studio-demo">
-              Open 3D Studio Demo
-            </a>
-            <a className="btn btn-secondary" href="#pricing">
-              See packages
+            <a className="btn btn-secondary" href="#experience">
+              Explore our work
             </a>
           </div>
+          <p className="hero-meta">
+            <span>Free personal preview</span>
+            <span>Founding website build £149</span>
+            <span>No obligation to proceed</span>
+          </p>
         </div>
 
         <div
           className="hero-visual"
           onPointerMove={handleMove}
-          onPointerLeave={handleLeave}
+          onPointerLeave={() => setTilt({ x: 0, y: 0 })}
         >
-          <Suspense fallback={null}>
-            <HeroScene />
-          </Suspense>
+          <CanvasGuard>
+            <Suspense fallback={null}>
+              <HeroScene />
+            </Suspense>
+          </CanvasGuard>
           <div className="hero-stage" ref={stage}>
-            <div className="orbit-line" />
-            <aside className="float-card report-card" style={{ transform: reportTransform }}>
-              <p className="card-kicker">Monthly report</p>
-              <h3>Your month, in real numbers</h3>
-              {REPORT_METRICS.map((metric) => (
-                <div className="metric-row" key={metric.label}>
-                  <span>{metric.label}</span>
-                  <div className="metric-bar">
-                    <span style={{ width: metric.width }} />
-                  </div>
+            <div className="hero-device" style={{ transform: deviceTransform }}>
+              <div className="monitor">
+                <div className="monitor-bar" aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
                 </div>
-              ))}
-              <p className="card-note">Illustrative layout · figures come from your insights</p>
-            </aside>
-            <div style={{ transform: phoneTransform, transformStyle: 'preserve-3d' }}>
-              <PhonePreview theme={theme} />
+                <div className="monitor-screen">
+                  <StudioSitePreview view="home" mode="after" />
+                </div>
+              </div>
+              <div className="monitor-stand" aria-hidden="true" />
             </div>
-            <div className="theme-switcher" role="group" aria-label="Illustrative studio aesthetic">
-              {THEMES.map((item) => (
-                <button
-                  key={item.id}
-                  className={`theme-pill ${theme === item.id ? 'is-active' : ''}`}
-                  type="button"
-                  aria-pressed={theme === item.id}
-                  onClick={() => setTheme(item.id)}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-            <aside className="float-card approval-card" style={{ transform: approvalTransform }}>
-              <p className="card-kicker">Monthly approval</p>
-              <h3>Review your grid, then approve.</h3>
-              <p className="card-note">A five-minute monthly review before anything is scheduled.</p>
-              <span className="approval-pill">Approve month</span>
-            </aside>
             <p className="hero-caption">
-              Illustrative layout preview · fictional demo studio, not a client
+              Concept demonstration · fictional studio website, not a client project
             </p>
           </div>
         </div>

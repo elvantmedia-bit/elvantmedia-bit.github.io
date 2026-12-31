@@ -5,60 +5,75 @@ export const LINKS = {
   emailLabel: 'elvantmedia@gmail.com',
   instagram: 'https://www.instagram.com/elvantmedia2026/',
   instagramLabel: '@elvantmedia2026',
+  terms: '#terms',
 } as const
 
 export const NAV_LINKS = [
-  { href: '#approach', label: 'Approach' },
-  { href: '#studio-websites', label: 'Websites' },
+  { href: '#problem', label: 'The problem' },
+  { href: '#services', label: 'What we do' },
+  { href: '#experience', label: 'The work' },
   { href: '#how-it-works', label: 'How it works' },
-  { href: '#example-work', label: 'Example work' },
   { href: '#pricing', label: 'Pricing' },
   { href: '#faq', label: 'FAQ' },
 ] as const
 
-export const PILLARS = [
+/** Manually controlled founding availability. Update these values when a place is taken. */
+export const FOUNDING = {
+  websitePlacesTotal: 5,
+  websitePlacesRemaining: 5,
+  carePlacesTotal: 3,
+  carePlacesRemaining: 3,
+} as const
+
+export const PROBLEMS = [
   {
-    title: 'Content planning',
-    copy: 'A calm monthly plan shaped around your timetable, classes, and studio rhythm.',
+    title: 'The studio looks better in person',
+    copy: 'The rooms feel considered. The website still looks like it was finished in a hurry.',
   },
   {
-    title: 'Instagram designs',
-    copy: 'Thoughtful feed posts and story frames that feel considered, local, and true to your studio.',
+    title: 'The timetable is hard to find',
+    copy: 'Class times sit in a PDF, a highlight, or a buried page. New students leave before they book.',
   },
   {
-    title: 'Captions & hashtags',
-    copy: 'Clear captions and local discovery hashtags written for independent UK studios.',
+    title: 'Booking takes too many steps',
+    copy: 'People should move from “this looks right” to your existing booking system without hunting.',
   },
   {
-    title: 'Your approval first',
-    copy: 'You review the month before anything is scheduled. Nothing goes live without your yes.',
+    title: 'The intro offer is easy to miss',
+    copy: 'A first visit should be obvious. If the offer is hidden, the website is not doing its job.',
   },
 ] as const
 
-export const WEBSITE_FEATURES = [
+export const SERVICES = [
   {
-    title: 'Mobile-first studio design',
-    copy: 'A calm, custom website shaped for phones first, so class details, the timetable, and the intro offer stay easy to find.',
+    number: '01',
+    title: 'Website design',
+    copy: 'A custom studio website with a clear homepage, class information, and a calm path to booking.',
   },
   {
-    title: 'Direct booking-system links',
-    copy: 'Buttons and pages wired straight to the studio’s existing booking system, such as Mindbody, Momence, or TeamUp.',
+    number: '02',
+    title: 'Website redesigns',
+    copy: 'An existing site, rebuilt so it matches the quality of the studio and is easier to use.',
   },
   {
-    title: 'Synced with Instagram',
-    copy: 'The same studio voice, timetable, and offers appear on Instagram and on the website, so the two stay in step.',
+    number: '03',
+    title: 'Booking integration',
+    copy: 'Links into the booking system you already use, such as Mindbody, Momence, or TeamUp, once we have confirmed your setup.',
   },
   {
-    title: '£0 setup fee',
-    copy: 'Growth and Premium include the custom studio website with no setup fee. One month to start, then rolling monthly.',
+    number: '04',
+    title: 'Timetable presentation',
+    copy: 'Class times laid out so students can scan the week on a phone and know what to book.',
   },
   {
-    title: 'Preview before launch',
-    copy: 'You review the website before it goes live, the same way you approve Instagram content.',
+    number: '05',
+    title: 'Local SEO foundations',
+    copy: 'Clear page titles, headings, and studio details so search engines can understand who you are and where you teach.',
   },
   {
-    title: 'Unlocked in Growth & Premium',
-    copy: 'Starter stays Instagram-only. The custom studio website is included from Growth (£275/month), with monthly updates on Premium.',
+    number: '06',
+    title: 'Website maintenance',
+    copy: 'Ongoing updates for timetables, prices, and offers, including changes taken from your latest Instagram posts.',
   },
 ] as const
 
@@ -66,198 +81,151 @@ export const STEPS = [
   {
     number: '01',
     title: 'Tell us about your studio',
-    copy: 'Share your classes, neighbourhood, and how you like your studio to sound.',
+    copy: 'Share your classes, booking system, and how you want the studio to feel online.',
   },
   {
     number: '02',
-    title: 'We plan and create',
-    copy: 'We prepare your month of posts, captions, and hashtags for your review. On Growth and Premium, we also prepare your studio website for preview.',
+    title: 'We create a personalised preview',
+    copy: 'You see a website direction made for your studio before you decide whether to go ahead.',
   },
   {
     number: '03',
-    title: 'You review and approve',
-    copy: 'You look through the month, and the website preview on Growth and Premium, then request any changes before scheduling or launch.',
+    title: 'You decide whether to proceed',
+    copy: 'The preview is free. If it is not right, you can walk away with no obligation.',
   },
   {
     number: '04',
-    title: 'Your content is scheduled and ready',
-    copy: 'Once approved, your posts can be scheduled so the month is ready to go.',
+    title: 'We build and launch',
+    copy: 'Once we have everything we need, the usual aim is to launch in about seven days.',
   },
 ] as const
 
-export const EXAMPLE_POSTS = [
-  {
-    kind: 'Timetable',
-    kicker: 'This week',
-    title: 'Studio timetable',
-    body: 'Reformer · Mat · Slow flow',
-    tone: 'sage',
-  },
-  {
-    kind: 'Intro Offer',
-    kicker: 'New here?',
-    title: 'Try three classes',
-    body: 'A gentle first visit for new students.',
-    tone: 'cream',
-  },
-  {
-    kind: 'Educational Tip',
-    kicker: 'Practice note',
-    title: 'Three slow breaths',
-    body: 'Then reset. A quieter way into class.',
-    tone: 'espresso',
-  },
-  {
-    kind: 'Promotion',
-    kicker: 'This month',
-    title: 'Bring a friend',
-    body: 'Share a class with someone new to the studio.',
-    tone: 'terracotta',
-  },
-  {
-    kind: 'Studio Tip',
-    kicker: 'Before class',
-    title: 'Arrive a little early',
-    body: 'Settle in, find your reformer, and begin calmly.',
-    tone: 'cream',
-  },
-  {
-    kind: 'Class Series',
-    kicker: 'Four weeks',
-    title: 'Beginner foundations',
-    body: 'A simple series for students starting Pilates or yoga.',
-    tone: 'sage',
-  },
+export const WEBSITE_INCLUDES = [
+  'One-page website',
+  'Custom visual design',
+  'Mobile optimisation',
+  'Studio-specific content',
+  'Timetable and class information',
+  'Booking links or a suitable existing booking integration',
+  'Contact information',
+  'Basic SEO foundations',
+  'Agreed revisions',
 ] as const
 
-export const DIFFERENTIATORS = [
-  {
-    number: '01',
-    title: 'Full 9-post grid preview',
-    copy: 'See how your whole month looks together before you approve it.',
-  },
-  {
-    number: '02',
-    title: '10-minute “What to Film” list',
-    copy: 'Simple monthly phone shot prompts, so real studio footage is easy to capture.',
-  },
-  {
-    number: '03',
-    title: '5-minute monthly approval + Buffer auto-scheduling',
-    copy: 'Approve once a month and your posts are scheduled for you.',
-  },
-  {
-    number: '04',
-    title: 'Monthly performance report',
-    copy: 'Real month-over-month viewers/reach, followers, profile visits, and booking-link clicks.',
-  },
-  {
-    number: '05',
-    title: 'Zero lock-in',
-    copy: 'No setup fee. One month to start, then rolling monthly with 30 days’ notice.',
-  },
+export const WEBSITE_EXCLUDES = [
+  'A new booking system, payments platform, or member app',
+  'Ongoing monthly updates, unless you add Website Care',
+  'Social media management, unless agreed separately',
+  'Guaranteed search rankings or booking numbers',
 ] as const
 
-export const PACKAGES = [
+export const CARE_INCLUDES = [
+  'Small website content updates',
+  'Timetable changes',
+  'Pricing changes',
+  'Introductory offer updates',
+  'Updates taken from your latest Instagram posts',
+  'Routine website checks',
+  'Ongoing website support within an agreed scope',
+] as const
+
+export const WHY = [
   {
-    name: 'Starter',
-    price: '£150',
-    recommended: false,
-    scope: 'Instagram-only · website not included',
-    highlight: null,
-    summary: '8 feed posts · 2 video scripts',
-    features: [
-      'Instagram-only package — custom studio website is not included',
-      'Custom studio brand kit (Month 1)',
-      'Local discovery captions & hashtags',
-      '5-minute monthly approval + Buffer auto-scheduling',
-      '48-hour revisions before scheduling',
-      'Shared Google Drive photo drop folder',
-      'Monthly performance report (real month-over-month viewers/reach, followers, profile visits & booking-link clicks)',
-    ],
+    title: 'Studio-specific understanding',
+    copy: 'The site is planned around classes, first visits, timetables, and the way students actually book.',
   },
   {
-    name: 'Growth',
-    price: '£275',
-    recommended: true,
-    scope: 'Instagram + custom studio website',
-    highlight: 'Custom studio website included',
-    summary: '12 feed posts · 4 video scripts · 8 story frames · 1 campaign kit',
-    features: [
-      'Starter Instagram features, plus:',
-      'Custom studio website included — mobile-first, wired to your existing booking system (e.g. Mindbody, Momence, TeamUp)',
-      'Website pages for timetable, intro offer, and Instagram, with a preview before launch',
-      '£0 setup fee for the studio website',
-      'Free Month 1 Instagram profile & bio makeover (local search bio, matching Story Highlight covers, booking link-in-bio)',
-      'Pinned “New Here?” 3-post welcome strip',
-      'Full 9-post grid visual preview before approval',
-      '10-minute monthly “What to Film” phone shot list',
-      'Class-fill Story templates',
-      '1 urgent Story swap per month',
-      'Google Business Profile cross-posting (2–4 posts/month)',
-    ],
+    title: 'Design that matches the room',
+    copy: 'A studio website should feel as considered as the space itself, on a phone and on a desktop.',
   },
   {
-    name: 'Premium',
-    price: '£450',
-    recommended: false,
-    scope: 'Instagram + website, with monthly updates',
-    highlight: 'Custom studio website + monthly updates',
-    summary: '20 feed posts · 8 video scripts · 16 story frames · 2 campaign kits',
-    features: [
-      'Everything in Growth, plus:',
-      'Custom studio website + monthly updates for workshops, seasonal offers, timetable, and photo refreshes',
-      'Full Instagram management alongside ongoing website care',
-      'DM booking quick-reply pack (5 copy-paste scripts)',
-      'Real 5-star Google reviews turned into posts',
-      '“Meet the Teacher” & beginner spotlights',
-      'Workshop & intro-offer launch bursts',
-      '2 urgent Story swaps per month',
-      'Quarterly strategy refresh',
-      'UK seasonal wellness calendar planning',
-    ],
+    title: 'Practical booking paths',
+    copy: 'We connect the website to the tools you already use, rather than asking you to start again.',
+  },
+  {
+    title: 'Personal attention',
+    copy: 'You deal with a small studio, not a ticket queue. The preview, revisions, and launch stay close.',
+  },
+  {
+    title: 'Clear communication',
+    copy: 'You see the direction before you commit, and you know what is included before work begins.',
+  },
+  {
+    title: 'Founding prices, stated plainly',
+    copy: 'The website build is £149 for the first five studios. Website Care starts at £8.99 a month for the first three.',
   },
 ] as const
 
 export const FAQS = [
   {
-    question: 'Do I approve everything?',
-    answer: 'Yes. Nothing is posted, scheduled, or launched on a studio website without your approval.',
-  },
-  {
-    question: 'Is a website included in every package?',
+    question: 'What happens after I request a preview?',
     answer:
-      'Starter (£150/month) is Instagram-only, so a custom studio website is not included. Growth (£275/month) and Premium (£450/month) include a custom, mobile-first studio website with £0 setup fee. Premium also includes monthly website updates.',
+      'You send a short note about your studio through the enquiry form or by email. We use that to prepare a personalised website preview, then share it with you so you can decide whether you want to proceed.',
   },
   {
-    question: 'Do you replace our booking system?',
+    question: 'Do I have to pay for a preview?',
+    answer: 'No. The personalised website preview is free, and there is no obligation to continue.',
+  },
+  {
+    question: 'How long does a website take?',
     answer:
-      'No. On Growth and Premium, the studio website links straight to the booking system you already use, such as Mindbody, Momence, or TeamUp, along with your timetable, intro offer, and Instagram.',
+      'Once we have all the required studio information, the usual aim is about seven days. Timing depends on how quickly details, images, and feedback come back.',
   },
   {
-    question: 'Is there a contract?',
+    question: 'Can you redesign my existing website?',
     answer:
-      'You start with one month, then it continues rolling monthly. After the first month, you can cancel with 30 days’ written notice. There is no setup fee.',
+      'Yes. We can rebuild an existing studio website so it is clearer, more current, and easier to use on a phone.',
   },
   {
-    question: 'Do you post for us?',
+    question: 'Can you integrate Mindbody?',
     answer:
-      'Yes. Once you approve your month, we can schedule your posts for you with Buffer, or in Meta Business Suite if you grant partner access. Otherwise, we prepare everything ready to post from our schedule sheet.',
+      'We can usually add booking links to Mindbody if that is the system your studio already uses. We confirm what is possible for your setup before work begins. We do not replace Mindbody.',
   },
   {
-    question: 'Which studios do you work with?',
-    answer: 'Independent Pilates and yoga studios across the UK.',
-  },
-  {
-    question: 'How do we start?',
+    question: 'Can you integrate Momence?',
     answer:
-      'Fill in our short enquiry form or email elvantmedia@gmail.com and tell us a little about your studio.',
+      'We can usually add booking links to Momence if that is the system your studio already uses. We confirm what is possible for your setup before work begins. We do not replace Momence.',
+  },
+  {
+    question: 'Can you integrate TeamUp?',
+    answer:
+      'We can usually add booking links to TeamUp if that is the system your studio already uses. We confirm what is possible for your setup before work begins. We do not replace TeamUp.',
+  },
+  {
+    question: 'Do I own my website?',
+    answer:
+      'Ownership, hosting, and handover are confirmed in writing before you proceed. Ask us when you request your preview so the arrangement is clear for your studio.',
+  },
+  {
+    question: 'Can I request changes after launch?',
+    answer:
+      'Yes. The website build includes agreed revisions. After launch, small updates can be handled through Website Care, or quoted separately if you are not on that plan.',
+  },
+  {
+    question: 'What happens if I cancel the monthly plan?',
+    answer:
+      'Website Care is rolling monthly with 30 days’ notice and no setup fee. If you cancel, ongoing updates stop at the end of the notice period. What happens to hosting and the live site is confirmed in writing before you start.',
+  },
+  {
+    question: 'Do you work outside Pilates and yoga?',
+    answer:
+      'The studio is focused on independent UK Pilates and yoga studios first. Other small-business websites may be considered later. If you are outside that focus, you can still ask.',
+  },
+  {
+    question: 'Is social media management included?',
+    answer:
+      'Social media management is available as an additional service. It is not included in the website build or Website Care, and it is quoted separately.',
+  },
+  {
+    question: 'What is the referral reward?',
+    answer:
+      'If a studio you refer becomes a Website Care client, you receive one free month of the update plan.',
   },
 ] as const
 
-export const REPORT_METRICS = [
-  { label: 'Viewers / reach', width: '72%' },
-  { label: 'Followers', width: '54%' },
-  { label: 'Profile visits', width: '63%' },
-  { label: 'Booking-link clicks', width: '41%' },
+export const DEMO_CLASSES = [
+  { time: '07:00', name: 'Reformer foundations', length: '50 min' },
+  { time: '09:30', name: 'Slow flow', length: '60 min' },
+  { time: '12:15', name: 'Express reformer', length: '45 min' },
+  { time: '18:00', name: 'Evening yoga', length: '60 min' },
 ] as const

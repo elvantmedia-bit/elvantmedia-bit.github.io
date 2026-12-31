@@ -1,6 +1,6 @@
 # Elvant Media
 
-A static marketing website for Elvant Media, a UK Instagram and studio-website studio for independent Pilates and yoga studios. Starter is Instagram-only. Growth and Premium include a custom studio website.
+A static marketing website for Elvant Media, a website studio for independent UK Pilates and yoga studios.
 
 This site is ready to host on GitHub Pages after the content has been reviewed and approved. Do not enable a public Pages deployment until that approval is given.
 
@@ -20,18 +20,22 @@ npm run preview
 
 The production files are written to `dist/`. Vite is configured with `base: './'` so the site can be served from a GitHub Pages project path.
 
-The in-site 3D example studio page lives at `#studio-demo`. Hash routing keeps it on the same static site, so direct links, browser back, and browser forward all work without a server rewrite.
+Hash routes keep extra pages on the same static site:
+
+- `#studio-demo` — fictional 3D studio website demonstration
+- `#terms` — draft terms and conditions for owner review
 
 ## Updating live content
 
-Two JSON files drive content that can change without editing the page layout:
+- `public/data/releases.json` — stored release notes. The homepage no longer shows a countdown.
+- `public/data/instagram-feed.json` — stored Instagram posts. The homepage links to Instagram from the footer and no longer reprints older social-offer posts.
 
-- `public/data/releases.json` — upcoming feature and offer drops, each with `title`, `tagline`, `type`, and `releaseAt`
-- `public/data/instagram-feed.json` — the latest posts shown in the `@elvantmedia2026` section
+Founding availability is controlled in `src/content.ts`:
 
-After GitHub Pages is enabled, edit either file, commit, and merge to `main`. The Pages workflow rebuilds the static site, and the live pages pick up the new countdown items or Instagram cards.
+- `FOUNDING.websitePlacesRemaining`
+- `FOUNDING.carePlacesRemaining`
 
-The site also keeps a built-in fallback copy of both files, so a missing or unreadable JSON file does not break the page.
+Update those values by hand when a founding place is taken.
 
 ## Optional Instagram sync
 
@@ -51,9 +55,10 @@ The workflow in `.github/workflows/deploy.yml` builds the static site and deploy
 Before the first public deploy:
 
 1. Review the built site and screenshots.
-2. Confirm every enquiry, privacy, email, and Instagram link.
-3. Enable GitHub Pages with **GitHub Actions** as the source.
-4. Merge to `main` only after the content is approved.
+2. Confirm every enquiry, privacy, email, Instagram, and terms link.
+3. Review the draft terms and conditions.
+4. Enable GitHub Pages with **GitHub Actions** as the source.
+5. Merge to `main` only after the content is approved.
 
 ## Links used on the site
 

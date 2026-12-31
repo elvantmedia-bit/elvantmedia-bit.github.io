@@ -1,19 +1,51 @@
-import { LINKS } from '../content'
+import { LINKS, NAV_LINKS } from '../content'
 
 export function Footer() {
   return (
     <footer className="site-footer">
-      <div className="wrap footer-inner">
-        <div className="footer-links">
-          <a href={LINKS.email}>{LINKS.emailLabel}</a>
-          <a href={LINKS.instagram} target="_blank" rel="noreferrer">
-            {LINKS.instagramLabel}
-          </a>
-          <a href={LINKS.privacy} target="_blank" rel="noreferrer">
-            Privacy notice
-          </a>
+      <div className="wrap">
+        <div className="footer-grid">
+          <div>
+            <a className="wordmark" href="#top">
+              Elvant <span>Media</span>
+            </a>
+            <p>Website studio for independent UK Pilates and yoga studios.</p>
+          </div>
+          <div>
+            <h2>Navigate</h2>
+            {NAV_LINKS.map((link) => (
+              <a key={link.href} href={link.href}>
+                {link.label}
+              </a>
+            ))}
+          </div>
+          <div>
+            <h2>Services</h2>
+            <a href="#services">Website design</a>
+            <a href="#services">Website redesigns</a>
+            <a href="#services">Booking integration</a>
+            <a href="#pricing">Website Care</a>
+            <a href="#pricing">Social media management</a>
+          </div>
+          <div>
+            <h2>Contact</h2>
+            <a href={LINKS.email}>{LINKS.emailLabel}</a>
+            <a href={LINKS.instagram} target="_blank" rel="noreferrer">
+              {LINKS.instagramLabel}
+            </a>
+            <a href={LINKS.enquiry} target="_blank" rel="noreferrer">
+              Enquiry form
+            </a>
+            <a href={LINKS.privacy} target="_blank" rel="noreferrer">
+              Privacy policy
+            </a>
+            <a href={LINKS.terms}>Terms and conditions</a>
+          </div>
         </div>
-        <p>© 2026 Elvant Media · Instagram & studio websites for independent Pilates & yoga studios · UK-wide</p>
+        <p className="footer-legal">
+          © 2026 Elvant Media · UK-wide · Concept demonstrations on this site are fictional and are
+          not client projects.
+        </p>
       </div>
     </footer>
   )

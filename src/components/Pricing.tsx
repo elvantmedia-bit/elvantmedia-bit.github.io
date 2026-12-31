@@ -1,58 +1,144 @@
-import { LINKS, PACKAGES } from '../content'
-import { PackageCompare } from './PackageCompare'
+import { useState } from 'react'
+import { CARE_INCLUDES, FOUNDING, LINKS, WEBSITE_EXCLUDES, WEBSITE_INCLUDES } from '../content'
 import { Reveal } from './Reveal'
-import { TiltCard } from './TiltCard'
 
 export function Pricing() {
+  const [showDetail, setShowDetail] = useState(false)
+
   return (
     <section className="section" id="pricing">
       <div className="wrap">
         <Reveal>
           <p className="eyebrow">Pricing</p>
-          <h2>
-            Simple monthly <span className="italic-accent">packages.</span>
-          </h2>
-          <p className="lede">
-            Starter is Instagram-only. Growth and Premium include a custom studio website. No setup
-            fee. One month to start, then rolling monthly with 30 days&apos; notice.
-          </p>
+          <div className="section-head">
+            <h2>
+              Founding offers,
+              <br />
+              stated <span className="italic-accent">plainly.</span>
+            </h2>
+            <p className="lede">
+              The website build is a one-off founding price. Website Care is optional. Social media
+              management is available separately.
+            </p>
+          </div>
         </Reveal>
+
+        <p className="founding-strip">
+          Founding availability is updated by hand. {FOUNDING.websitePlacesRemaining} of{' '}
+          {FOUNDING.websitePlacesTotal} website spaces and {FOUNDING.carePlacesRemaining} of{' '}
+          {FOUNDING.carePlacesTotal} Website Care spaces are currently open.
+        </p>
+
         <div className="price-grid">
-          {PACKAGES.map((pack) => (
-            <Reveal key={pack.name}>
-              <TiltCard intensity={pack.recommended ? 7 : 9}>
-                <article className={`price-card ${pack.recommended ? 'recommended' : ''}`}>
-                  {pack.recommended ? <div className="badge">Recommended</div> : null}
-                  <h3>{pack.name}</h3>
-                  <p className="price">
-                    {pack.price} <span>/month</span>
-                  </p>
-                  <p className="price-scope">{pack.scope}</p>
-                  {pack.highlight ? <p className="price-highlight">{pack.highlight}</p> : null}
-                  <p className="price-summary">{pack.summary}</p>
-                  <ul>
-                    {pack.features.map((feature) => (
-                      <li key={feature}>{feature}</li>
-                    ))}
-                  </ul>
-                  <a
-                    className={`btn ${pack.recommended ? 'btn-light' : 'btn-secondary'}`}
-                    href={LINKS.enquiry}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Start a conversation
-                  </a>
-                </article>
-              </TiltCard>
-            </Reveal>
-          ))}
+          <Reveal>
+            <article className="price-card featured">
+              <p className="price-kicker">Founding studio offer</p>
+              <h3>Website build</h3>
+              <p className="price">
+                £149 <span>one-off</span>
+              </p>
+              <p className="places">
+                {FOUNDING.websitePlacesRemaining} of {FOUNDING.websitePlacesTotal} founding website
+                spaces remaining
+              </p>
+              <a className="btn btn-light" href={LINKS.enquiry} target="_blank" rel="noreferrer">
+                Get your free website preview
+              </a>
+              <ul>
+                {WEBSITE_INCLUDES.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </article>
+          </Reveal>
+
+          <Reveal>
+            <article className="price-card">
+              <p className="price-kicker">Founding care offer</p>
+              <h3>Website Care</h3>
+              <p className="price">
+                £8.99 <span>/month</span>
+              </p>
+              <p className="price-was">Standard price £19/month</p>
+              <p className="places">
+                {FOUNDING.carePlacesRemaining} of {FOUNDING.carePlacesTotal} founding care spaces
+                remaining
+              </p>
+              <a className="btn btn-secondary" href={LINKS.enquiry} target="_blank" rel="noreferrer">
+                Ask about Website Care
+              </a>
+              <ul>
+                {CARE_INCLUDES.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <p className="price-note">Rolling monthly · 30 days’ notice · no setup fee</p>
+            </article>
+          </Reveal>
+
+          <Reveal>
+            <article className="price-card">
+              <p className="price-kicker">Optional extra</p>
+              <h3>Social media</h3>
+              <p className="price">Quoted</p>
+              <p className="price-was">Available as an additional service</p>
+              <a className="btn btn-secondary" href={LINKS.enquiry} target="_blank" rel="noreferrer">
+                Enquire about social
+              </a>
+              <ul>
+                <li>Optional social media management</li>
+                <li>Not included in the website build</li>
+                <li>Not included in Website Care</li>
+                <li>Scope and price agreed before any work starts</li>
+              </ul>
+            </article>
+          </Reveal>
+        </div>
+
+        <div className="include-toggle">
+          <button
+            className="btn btn-secondary"
+            type="button"
+            aria-expanded={showDetail}
+            aria-controls="pricing-detail"
+            onClick={() => setShowDetail((value) => !value)}
+          >
+            {showDetail ? 'Hide what is included' : 'See what is and isn’t included'}
+          </button>
+          {showDetail ? (
+            <div className="include-grid" id="pricing-detail">
+              <div className="soft-panel" style={{ padding: '1.15rem' }}>
+                <h3>Included in the £149 build</h3>
+                <ul>
+                  {WEBSITE_INCLUDES.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="soft-panel" style={{ padding: '1.15rem' }}>
+                <h3>Not included</h3>
+                <ul>
+                  {WEBSITE_EXCLUDES.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ) : null}
+        </div>
+
+        <div className="social-note">
+          <strong>Referral reward.</strong> If a studio you refer becomes a Website Care client, you
+          receive one free month of the update plan.
         </div>
         <p className="price-footnote">
-          All prices per month · No setup fee · Initial one-month term, then rolling monthly with 30
-          days&apos; notice
+          Founding availability is updated by hand.{' '}
+          {FOUNDING.websitePlacesRemaining === FOUNDING.websitePlacesTotal &&
+          FOUNDING.carePlacesRemaining === FOUNDING.carePlacesTotal
+            ? 'Every founding place is currently open.'
+            : `${FOUNDING.websitePlacesRemaining} website spaces and ${FOUNDING.carePlacesRemaining} Website Care spaces remain.`}{' '}
+          Preview requests are free.
         </p>
-        <PackageCompare />
       </div>
     </section>
   )

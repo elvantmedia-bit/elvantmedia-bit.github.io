@@ -1,16 +1,9 @@
-import { lazy, Suspense, useEffect, useMemo, useState, type PointerEvent } from 'react'
+import { lazy, Suspense, useEffect, useState, type PointerEvent } from 'react'
 import { LINKS } from '../../content'
-import {
-  getStudioPosts,
-  getStudioStories,
-  STUDIO_THEME_PACKS,
-  type FeedMode,
-} from '../../data/studioDemo'
+import { STUDIO_THEME_PACKS, type FeedMode, type StudioTheme } from '../../data/studioDemo'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
-import type { StudioTheme } from '../PhonePreview'
-import { PostArt } from './PostArt'
-import { PostInspector } from './PostInspector'
-import { StoryViewer } from './StoryViewer'
+import { CanvasGuard } from '../CanvasGuard'
+import { StudioSitePreview, type PreviewView } from '../StudioSitePreview'
 import '../../studio-demo.css'
 
 const StudioScene = lazy(() =>
@@ -18,35 +11,28 @@ const StudioScene = lazy(() =>
 )
 
 const THEMES = Object.values(STUDIO_THEME_PACKS)
+const VIEWS: { id: PreviewView; label: string }[] = [
+  { id: 'home', label: 'Homepage' },
+  { id: 'timetable', label: 'Timetable' },
+  { id: 'booking', label: 'Booking' },
+  { id: 'offer', label: 'Intro offer' },
+]
 
 export function StudioDemoPage() {
   const reduced = usePrefersReducedMotion()
   const [theme, setTheme] = useState<StudioTheme>('reformer')
   const [mode, setMode] = useState<FeedMode>('after')
+  const [view, setView] = useState<PreviewView>('home')
+  const [device, setDevice] = useState<'desktop' | 'mobile'>('desktop')
   const [tilt, setTilt] = useState({ x: 0, y: 0 })
-  const [storyIndex, setStoryIndex] = useState<number | null>(null)
-  const [openPostId, setOpenPostId] = useState<string | null>(null)
-
-  const pack = STUDIO_THEME_PACKS[theme]
-  const posts = useMemo(() => getStudioPosts(theme, mode), [theme, mode])
-  const stories = useMemo(() => getStudioStories(theme, mode), [theme, mode])
-  const openPost = posts.find((post) => post.id === openPostId) ?? null
 
   useEffect(() => {
-    document.title = 'Example studio demo · Elvant Media'
+    document.title = 'Example studio website demo · Elvant Media'
     window.scrollTo(0, 0)
     return () => {
-      document.title = 'Elvant Media · Instagram & studio websites for Pilates & yoga studios'
+      document.title = 'Elvant Media | Websites for UK Pilates & Yoga Studios'
     }
   }, [])
-
-  useEffect(() => {
-    const locked = storyIndex !== null || openPostId !== null
-    document.body.style.overflow = locked ? 'hidden' : ''
-    return () => {
-      document.body.style.overflow = ''
-    }
-  }, [storyIndex, openPostId])
 
   function handleMove(event: PointerEvent<HTMLDivElement>) {
     if (reduced || event.pointerType === 'touch') return
@@ -68,7 +54,7 @@ export function StudioDemoPage() {
           <a className="btn btn-secondary studio-back" href="#top">
             ← Back to Elvant Media
           </a>
-          <span className="demo-pill">EXAMPLE STUDIO DEMO</span>
+          <span className="demo-pill">CONCEPT WEBSITE DEMO</span>
           <div className="theme-switcher studio-themes" role="group" aria-label="Studio aesthetic">
             {THEMES.map((item) => (
               <button
@@ -86,29 +72,45 @@ export function StudioDemoPage() {
       </header>
 
       <main className="studio-main" id="main" tabIndex={-1}>
-        <Suspense fallback={null}>
-          <StudioScene theme={theme} mode={mode} />
-        </Suspense>
+        <CanvasGuard>
+          <Suspense fallback={null}>
+            <StudioScene theme={theme} mode={mode} />
+          </Suspense>
+        </CanvasGuard>
 
-        <div className="wrap studio-layout">
+        <div className="wrap studio-layout studio-website-layout">
           <div className="studio-intro">
             <p className="eyebrow">Fictional London studio · not a client</p>
             <h1>
-              A live example of the
-              <span className="italic-accent"> studio page</span> Elvant builds.
+              A studio website you can
+              <span className="italic-accent"> try for yourself.</span>
             </h1>
             <p className="lede">
-              Solis Reformer & Yoga is a fictional demo studio. Switch the aesthetic, compare a
-              disjointed feed with a managed one, open Stories, and inspect each post.
+              Solis is a fictional demonstration studio, not a client. Switch the aesthetic, compare
+              the before and after, and move through the homepage, timetable, booking path, and intro
+              offer.
             </p>
-            <div className="mode-toggle" role="group" aria-label="Before or after Elvant">
+            <div className="mode-toggle" role="group" aria-label="Website section">
+              {VIEWS.map((item) => (
+                <button
+                  key={item.id}
+                  className={`tab-pill ${view === item.id ? 'is-active' : ''}`}
+                  type="button"
+                  aria-pressed={view === item.id}
+                  onClick={() => setView(item.id)}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+            <div className="mode-toggle" role="group" aria-label="Before or after">
               <button
                 className={`tab-pill ${mode === 'before' ? 'is-active' : ''}`}
                 type="button"
                 aria-pressed={mode === 'before'}
                 onClick={() => setMode('before')}
               >
-                Before Elvant
+                Before
               </button>
               <button
                 className={`tab-pill ${mode === 'after' ? 'is-active' : ''}`}
@@ -116,84 +118,85 @@ export function StudioDemoPage() {
                 aria-pressed={mode === 'after'}
                 onClick={() => setMode('after')}
               >
-                After Elvant
+                After
+              </button>
+            </div>
+            <div className="mode-toggle" role="group" aria-label="Device view">
+              <button
+                className={`tab-pill ${device === 'desktop' ? 'is-active' : ''}`}
+                type="button"
+                aria-pressed={device === 'desktop'}
+                onClick={() => setDevice('desktop')}
+              >
+                Desktop
+              </button>
+              <button
+                className={`tab-pill ${device === 'mobile' ? 'is-active' : ''}`}
+                type="button"
+                aria-pressed={device === 'mobile'}
+                onClick={() => setDevice('mobile')}
+              >
+                Mobile
               </button>
             </div>
           </div>
 
           <div
-            className="studio-stage"
+            className="studio-stage studio-website-stage"
             onPointerMove={handleMove}
             onPointerLeave={() => setTilt({ x: 0, y: 0 })}
           >
-            <div className="studio-glass" />
-            <article
-              className="ig-page"
-              style={{ transform: stageTransform }}
-              aria-label="Example Instagram studio page"
-            >
-              <div className="ig-page-head">
-                <div className="ig-page-avatar">{pack.studioName.slice(0, 1)}</div>
-                <div>
-                  <p className="ig-page-handle">{pack.handle}</p>
-                  <h2>{pack.studioName}</h2>
-                  <p className="ig-page-loc">{pack.location} · Example studio demo</p>
-                </div>
-              </div>
-              <p className="ig-page-bio">{mode === 'after' ? pack.bioAfter : pack.bioBefore}</p>
-              {mode === 'after' ? (
-                <span className="ig-page-link">{pack.linkLabel}</span>
+            <div className="device-rig" style={{ transform: stageTransform }}>
+              {device === 'desktop' ? (
+                <>
+                  <div className="monitor">
+                    <div className="monitor-bar" aria-hidden="true">
+                      <span />
+                      <span />
+                      <span />
+                    </div>
+                    <div className="monitor-screen">
+                      <StudioSitePreview
+                        key={`${view}-${mode}-${theme}`}
+                        view={view}
+                        mode={mode}
+                        theme={theme}
+                        onViewChange={mode === 'after' ? setView : undefined}
+                      />
+                    </div>
+                  </div>
+                  <div className="monitor-stand" aria-hidden="true" />
+                </>
               ) : (
-                <span className="ig-page-link is-muted">link maybe in bio</span>
+                <div className="phone">
+                  <div className="phone-screen">
+                    <StudioSitePreview
+                      key={`${view}-${mode}-${theme}`}
+                      view={view}
+                      mode={mode}
+                      theme={theme}
+                      compact
+                      onViewChange={mode === 'after' ? setView : undefined}
+                    />
+                  </div>
+                </div>
               )}
-
-              <div className="ig-page-highlights">
-                {stories.map((story, index) => (
-                  <button
-                    key={story.id}
-                    className="ig-page-highlight"
-                    type="button"
-                    onClick={() => setStoryIndex(index)}
-                  >
-                    <span className="ig-page-ring" />
-                    <span>{story.label}</span>
-                  </button>
-                ))}
-              </div>
-
-              <div className="ig-page-grid">
-                {posts.map((post) => (
-                  <button
-                    key={post.id}
-                    className="ig-page-post"
-                    type="button"
-                    onClick={() => setOpenPostId(post.id)}
-                  >
-                    <PostArt post={post} compact />
-                  </button>
-                ))}
-              </div>
-              <p className="ig-page-foot">
-                Example layout · fictional demo studio, not a client. No real results or reviews.
-              </p>
-            </article>
+            </div>
+            <p className="studio-demo-note">
+              Concept demonstration for a fictional studio. Not an existing client project.
+            </p>
           </div>
         </div>
       </main>
 
       <div className="studio-cta">
         <div className="wrap studio-cta-inner">
-          <p>Want a feed like this for your studio?</p>
+          <p>Want a website preview for your studio?</p>
           <a className="btn btn-primary" href={LINKS.enquiry} target="_blank" rel="noreferrer">
-            Start a conversation
+            Get your free website preview
           </a>
         </div>
       </div>
-
-      {storyIndex !== null ? (
-        <StoryViewer stories={stories} startIndex={storyIndex} onClose={() => setStoryIndex(null)} />
-      ) : null}
-      {openPost ? <PostInspector post={openPost} onClose={() => setOpenPostId(null)} /> : null}
     </div>
   )
 }
