@@ -8,9 +8,8 @@ import { Hero } from './components/Hero'
 import { HowItWorks } from './components/HowItWorks'
 import { Nav } from './components/Nav'
 import { Pricing } from './components/Pricing'
-import { Problem } from './components/Problem'
+import { PrivacyPage } from './components/PrivacyPage'
 import { Services } from './components/Services'
-import { StudioDetails } from './components/StudioDetails'
 import { WhyElvant } from './components/WhyElvant'
 import { isStudioDemoHash, parseConceptHash, useHashRoute } from './hooks/useHashRoute'
 
@@ -22,6 +21,7 @@ export default function App() {
   const hash = useHashRoute()
   const concept = parseConceptHash(hash)
   const legacyDemo = isStudioDemoHash(hash)
+  const privacy = hash === '#privacy'
 
   useEffect(() => {
     if (!legacyDemo) return
@@ -29,7 +29,7 @@ export default function App() {
   }, [legacyDemo])
 
   useEffect(() => {
-    if (concept || legacyDemo) return
+    if (concept || legacyDemo || privacy) return
     const id = hash.replace('#', '')
     if (!id) {
       window.scrollTo(0, 0)
@@ -51,7 +51,25 @@ export default function App() {
       window.cancelAnimationFrame(frame)
       window.clearTimeout(retry)
     }
-  }, [concept, hash, legacyDemo])
+  }, [concept, hash, legacyDemo, privacy])
+
+  if (privacy) {
+    return (
+      <>
+        <a
+          className="skip-link"
+          href="#main"
+          onClick={(event) => {
+            event.preventDefault()
+            document.getElementById('main')?.focus()
+          }}
+        >
+          Skip to content
+        </a>
+        <PrivacyPage />
+      </>
+    )
+  }
 
   if (concept || legacyDemo) {
     return (
@@ -96,13 +114,11 @@ export default function App() {
       <Nav />
       <main id="main" tabIndex={-1}>
         <Hero />
-        <Problem />
-        <StudioDetails />
-        <Services />
         <ConceptWork />
         <Experience />
-        <HowItWorks />
+        <Services />
         <Pricing />
+        <HowItWorks />
         <WhyElvant />
         <FAQ />
         <Closing />

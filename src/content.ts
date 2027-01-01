@@ -1,6 +1,7 @@
 export const LINKS = {
   enquiry: 'https://airtable.com/appo6tKDIPuFjMwVE/pagEIXUM5m4bGKl7P/form',
-  privacy: 'https://docs.google.com/document/d/1BfcHfuJq2LjxLdyyHdyFlXBnwTvrDsZt0-4acLgSQzs/edit',
+  privacy: '#privacy',
+  privacySource: 'https://docs.google.com/document/d/1BfcHfuJq2LjxLdyyHdyFlXBnwTvrDsZt0-4acLgSQzs/edit',
   email: 'mailto:elvantmedia@gmail.com',
   emailLabel: 'elvantmedia@gmail.com',
   instagram: 'https://www.instagram.com/elvantmedia2026/',
@@ -8,12 +9,11 @@ export const LINKS = {
 } as const
 
 export const NAV_LINKS = [
-  { href: '#problem', label: 'The problem' },
-  { href: '#services', label: 'What we do' },
-  { href: '#concept-work', label: 'The work' },
-  { href: '#how-it-works', label: 'How it works' },
+  { href: '#concept-work', label: 'Portfolio' },
+  { href: '#services', label: 'Services' },
   { href: '#pricing', label: 'Pricing' },
-  { href: '#faq', label: 'FAQ' },
+  { href: '#about', label: 'About' },
+  { href: '#faq', label: 'FAQs' },
 ] as const
 
 /** Manually controlled founding availability. Update these values when a place is taken. */
@@ -23,6 +23,19 @@ export const FOUNDING = {
   carePlacesTotal: 3,
   carePlacesRemaining: 3,
 } as const
+
+export const PRICES = {
+  websiteFounding: '£349',
+  websiteStandard: '£599',
+  careFounding: '£19',
+  careStandard: '£29',
+} as const
+
+export const COST_NOTE =
+  'Domain, hosting and booking software costs are confirmed before work starts.'
+
+export const TERMS_NOTE =
+  'Hosting, domain, cancellation, and support limits are confirmed before work starts.'
 
 export const PROBLEMS = [
   {
@@ -45,34 +58,24 @@ export const PROBLEMS = [
 
 export const SERVICES = [
   {
-    number: '01',
-    title: 'Website design',
-    copy: 'A custom studio website with a clear homepage, class information, and a calm path to booking.',
+    title: 'Custom website design',
+    copy: 'A one-page studio website, designed around your rooms, classes, and first visit.',
   },
   {
-    number: '02',
-    title: 'Website redesigns',
-    copy: 'An existing site, rebuilt so it matches the quality of the studio and is easier to use.',
+    title: 'Timetable and booking integration',
+    copy: 'The week laid out clearly, with links into the booking system you already use.',
   },
   {
-    number: '03',
-    title: 'Booking integration',
-    copy: 'Links into the booking system you already\u00a0use, such as Mindbody, Momence, or TeamUp, once we have confirmed your setup.',
-  },
-  {
-    number: '04',
-    title: 'Timetable presentation',
-    copy: 'Class times laid out so students can scan the week on a phone and know what to\u00a0book.',
-  },
-  {
-    number: '05',
     title: 'Local SEO foundations',
-    copy: 'Clear page titles, headings, and studio details so search engines can understand who you are and where you teach.',
+    copy: 'Clear titles, headings, and studio details so the site can be understood in search.',
   },
   {
-    number: '06',
-    title: 'Website maintenance',
-    copy: 'Ongoing updates for timetables, prices, and offers, including changes taken from your latest Instagram posts.',
+    title: 'Ongoing website maintenance',
+    copy: 'Small updates to timetables, prices, and offers, within an agreed Website Care scope.',
+  },
+  {
+    title: 'Designed for Pilates and yoga',
+    copy: 'The work is focused on independent UK Pilates and yoga studios.',
   },
 ] as const
 
@@ -85,7 +88,7 @@ export const STEPS = [
   {
     number: '02',
     title: 'We create a personalised preview',
-    copy: 'You see a website direction made for your studio before you decide whether to go ahead.',
+    copy: 'The preview is free. You see a website direction made for your studio before any build begins.',
   },
   {
     number: '03',
@@ -100,12 +103,13 @@ export const STEPS = [
 ] as const
 
 export const WEBSITE_INCLUDES = [
-  'One-page website',
-  'Custom visual design',
+  'Custom-designed one-page website',
+  'Premium visual design',
   'Mobile optimisation',
-  'Studio-specific content',
+  'Studio-specific copy and content',
   'Timetable and class information',
-  'Booking links or a suitable existing booking integration',
+  'Booking links or suitable confirmed integrations',
+  'Introductory offer presentation',
   'Contact information',
   'Basic SEO foundations',
   'Agreed revisions',
@@ -116,6 +120,7 @@ export const WEBSITE_EXCLUDES = [
   'Ongoing monthly updates, unless you add Website Care',
   'Social media management, unless agreed separately',
   'Guaranteed search rankings or booking numbers',
+  'Domain, hosting, and booking software costs',
 ] as const
 
 export const CARE_INCLUDES = [
@@ -123,37 +128,31 @@ export const CARE_INCLUDES = [
   'Timetable changes',
   'Pricing changes',
   'Introductory offer updates',
-  'Updates taken from your latest Instagram\u00a0posts',
   'Routine website checks',
-  'Ongoing website support within an agreed\u00a0scope',
+  'Ongoing support within an agreed scope',
 ] as const
 
-export const WHY = [
-  {
-    title: 'Studio-specific understanding',
-    copy: 'The site is planned around classes, first visits, timetables, and the way students actually book.',
-  },
-  {
-    title: 'Design that matches the room',
-    copy: 'A studio website should feel as considered as the space itself, on a\u00a0phone and on a\u00a0desktop.',
-  },
-  {
-    title: 'Practical booking paths',
-    copy: 'We connect the website to the tools you already use, rather than asking you to start again.',
-  },
-  {
-    title: 'Personal attention',
-    copy: 'You deal with a small studio, not a ticket queue. The preview, revisions, and launch stay close.',
-  },
-  {
-    title: 'Clear communication',
-    copy: 'You see the direction before you commit, and you know what is included before work begins.',
-  },
-  {
-    title: 'Founding prices, stated plainly',
-    copy: 'The website build is £149 for the first five studios. Website Care starts at £8.99 a month for the first three.',
-  },
+export const CARE_EXCLUDES = [
+  'New pages, quoted separately',
+  'Redesigns, quoted separately',
+  'New features, quoted separately',
+  'Social media management, unless agreed separately',
 ] as const
+
+export const SOCIAL_INCLUDES = [
+  'Available separately from the website build and Website Care',
+  'Scope agreed around the studio’s requirements',
+  'Pricing confirmed before any work starts',
+] as const
+
+export const SOCIAL_EXCLUDES = [
+  'No fixed packages or prices',
+  'Not included in the website build',
+  'Not included in Website Care',
+] as const
+
+export const STUDIO_INTRO =
+  'Elvant Media is a small UK website studio for independent Pilates and yoga studios. We design clear studio websites, then keep the practical details easy to find: the timetable, the first visit, and the path into booking.'
 
 export const FAQS = [
   {
@@ -164,6 +163,11 @@ export const FAQS = [
   {
     question: 'Do I have to pay for a preview?',
     answer: 'No. The personalised website preview is free, and there is no obligation to continue.',
+  },
+  {
+    question: 'How much does a website cost?',
+    answer:
+      'The founding website build is £349 one-off for the first five studios. The future standard price is £599 one-off. Website Care is £19 a month as a Founding Studio Offer, and the future standard price is £29 a month. Social media management is available separately. Pricing depends on the studio’s requirements and scope, with no fixed packages or prices. Domain, hosting and booking software costs are confirmed before work starts.',
   },
   {
     question: 'How long does a website take?',
@@ -193,7 +197,7 @@ export const FAQS = [
   {
     question: 'Do I own my website?',
     answer:
-      'Ownership, hosting, and handover are confirmed in writing before you proceed. Ask us when you request your preview so the arrangement is clear for your studio.',
+      'Ownership, hosting, and handover are confirmed before work starts. Ask when you request your preview so the arrangement is clear for your studio.',
   },
   {
     question: 'Can I request changes after launch?',
@@ -203,7 +207,7 @@ export const FAQS = [
   {
     question: 'What happens if I cancel the monthly plan?',
     answer:
-      'Website Care is rolling monthly with 30 days’ notice and no setup fee. If you cancel, ongoing updates stop at the end of the notice period. What happens to hosting and the live site is confirmed in writing before you start.',
+      'Cancellation, hosting, and what happens to the live site are confirmed before work starts. If Website Care ends, ongoing updates stop as agreed for that studio.',
   },
   {
     question: 'Do you work outside Pilates and yoga?',
@@ -213,7 +217,7 @@ export const FAQS = [
   {
     question: 'Is social media management included?',
     answer:
-      'Social media management is available as an additional service. It is not included in the website build or Website Care, and it is quoted separately.',
+      'Social media management is available separately. Pricing depends on the studio’s requirements and scope. There are no fixed packages or prices, and it is not included in the website build or Website Care.',
   },
   {
     question: 'What is the referral reward?',

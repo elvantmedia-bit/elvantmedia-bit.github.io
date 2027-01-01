@@ -9,7 +9,7 @@ export function FAQ() {
     <section className="section" id="faq">
       <div className="wrap">
         <Reveal>
-          <p className="eyebrow">FAQ</p>
+          <p className="eyebrow">FAQs</p>
           <h2>Clear answers before you begin.</h2>
         </Reveal>
         <div className="faq-list">

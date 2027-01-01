@@ -10,19 +10,19 @@ A personalised website preview is free and does not oblige you to buy a website.
 
 ## Website build
 
-The founding website build is £149 one-off for the first five studios. It includes a one-page website, custom visual design, mobile optimisation, studio-specific content, timetable and class information, booking links or a suitable existing booking integration, contact information, basic SEO foundations, and agreed revisions.
+The founding website build is £349 one-off for the first five studios. The future standard price is £599 one-off. It includes a custom-designed one-page website, premium visual design, mobile optimisation, studio-specific copy and content, timetable and class information, booking links or suitable confirmed integrations, introductory offer presentation, contact information, basic SEO foundations, and agreed revisions. Domain, hosting, and booking software costs are confirmed before work starts.
 
 The build does not include a new booking system, guaranteed search rankings, ongoing monthly updates, or social media management unless those are agreed separately.
 
 ## Website Care
 
-Website Care is £8.99 a month for the first three founding clients. The standard price is £19 a month. The plan covers small content updates, timetable changes, pricing changes, introductory offer updates, updates taken from the client’s latest Instagram posts, routine website checks, and ongoing support within an agreed scope.
+Website Care is £19 a month as a Founding Studio Offer for the first three founding clients. The future standard price is £29 a month. The plan covers small website content updates, timetable changes, pricing changes, introductory offer updates, routine website checks, and ongoing support within an agreed scope. New pages, redesigns, and new features are quoted separately.
 
-Website Care is rolling monthly with 30 days’ notice. There is no setup fee.
+Cancellation, hosting, domain, and support limits are confirmed before work starts.
 
 ## Social media management
 
-Social media management is optional and quoted separately. It is not included in the website build or Website Care.
+Social media management is available separately. Pricing depends on the studio’s requirements and scope. There are no fixed packages or prices. It is not included in the website build or Website Care.
 
 ## Timing
 

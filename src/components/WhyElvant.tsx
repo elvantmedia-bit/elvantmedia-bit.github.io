@@ -1,34 +1,17 @@
-import { WHY } from '../content'
+import { STUDIO_INTRO } from '../content'
 import { Reveal } from './Reveal'
 
 export function WhyElvant() {
   return (
-    <section className="section" id="why">
-      <div className="wrap">
+    <section className="section" id="about">
+      <div className="wrap about-layout">
         <Reveal>
-          <p className="eyebrow">Why Elvant</p>
-          <div className="section-head">
-            <h2>
-              Built around the way
-              <br />
-              studios actually <span className="italic-accent">work.</span>
-            </h2>
-            <p className="lede">
-              A website builder can give you a page. A studio website also needs a timetable, a first
-              visit, and a booking path that makes sense.
-            </p>
-          </div>
+          <p className="eyebrow">About</p>
+          <h2>A small studio for independent rooms.</h2>
         </Reveal>
-        <div className="why-grid">
-          {WHY.map((item) => (
-            <Reveal key={item.title}>
-              <article className="why-card">
-                <h3>{item.title}</h3>
-                <p>{item.copy}</p>
-              </article>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal>
+          <p className="lede">{STUDIO_INTRO}</p>
+        </Reveal>
       </div>
     </section>
   )

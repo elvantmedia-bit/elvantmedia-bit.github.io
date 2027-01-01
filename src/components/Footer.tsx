@@ -7,7 +7,8 @@ export function Footer() {
         <div className="footer-grid">
           <div>
             <a className="wordmark" href="#top">
-              Elvant <span>Media</span>
+              <span className="wordmark-name">Elvant</span>
+              <span className="wordmark-sub">Media</span>
             </a>
             <p>Website studio for independent UK Pilates and yoga&nbsp;studios.</p>
           </div>
@@ -36,9 +37,7 @@ export function Footer() {
             <a href={LINKS.enquiry} target="_blank" rel="noreferrer">
               Enquiry form
             </a>
-            <a href={LINKS.privacy} target="_blank" rel="noreferrer">
-              Privacy policy
-            </a>
+            <a href={LINKS.privacy}>Privacy policy</a>
           </div>
         </div>
         <p className="footer-legal">

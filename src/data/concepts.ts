@@ -15,6 +15,7 @@ export type ConceptStudio = {
   id: ConceptId
   name: string
   styleLabel: string
+  designDirection: string
   location: string
   kicker: string
   headline: string
@@ -39,6 +40,7 @@ export const CONCEPTS: Record<ConceptId, ConceptStudio> = {
     id: 'reformer',
     name: 'Mira Reformer',
     styleLabel: 'Warm boutique reformer',
+    designDirection: 'Warm, quiet, and built around the week’s reformer timetable.',
     location: 'Fictional studio · Bristol',
     kicker: 'Boutique reformer · small classes',
     headline: 'A quieter kind of strength.',
@@ -68,6 +70,7 @@ export const CONCEPTS: Record<ConceptId, ConceptStudio> = {
     id: 'hot-yoga',
     name: 'Noor Heat',
     styleLabel: 'Heated yoga studio',
+    designDirection: 'Darker and calmer, with the first visit kept in plain view.',
     location: 'Fictional studio · Manchester',
     kicker: 'Heated yoga · evening practice',
     headline: 'Heat, quiet, and a clear first visit.',
@@ -97,6 +100,7 @@ export const CONCEPTS: Record<ConceptId, ConceptStudio> = {
     id: 'minimal-yoga',
     name: 'Field & Form',
     styleLabel: 'Bright minimal yoga',
+    designDirection: 'Light, open, and easy to scan on a phone.',
     location: 'Fictional studio · Leeds',
     kicker: 'Community yoga · daylight studio',
     headline: 'Come as you are.\nThe week is easy to read.',

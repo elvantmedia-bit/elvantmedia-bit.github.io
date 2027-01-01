@@ -19,6 +19,6 @@ These photographs are atmospheric studio details. They are not photographs of El
 | `yoga-studio` | eran design | https://www.pexels.com/photo/modern-yoga-studio-interior-with-art-installation-35215418/ |
 | `yoga-candle` | Elina Fairytale | https://www.pexels.com/photo/woman-practicing-yoga-3822633/ |
 
-The hero uses that licensed studio photograph as a calm full-bleed background. None of these images are photographs of a client studio.
+The hero device screens and portfolio tiles use these licensed studio photographs. None of these images are photographs of a client studio.
 
 Optimised WebP and AVIF files live in `public/images/`.
