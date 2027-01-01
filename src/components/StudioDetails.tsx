@@ -34,9 +34,9 @@ export function StudioDetails() {
             <h2>
               The website should feel
               <br />
-              as considered as{' '}
+              as considered{' '}
               <span className="heading-keep">
-                the <span className="italic-accent">room.</span>
+                as the <span className="italic-accent">room.</span>
               </span>
             </h2>
             <p className="lede">
@@ -49,7 +49,7 @@ export function StudioDetails() {
           {DETAILS.map((item) => (
             <Reveal key={item.name}>
               <figure className="detail-card">
-                <StudioPhoto name={item.name} alt={item.alt} sizes="(max-width: 759px) 100vw, 25vw" />
+                <StudioPhoto name={item.name} alt={item.alt} sizes="(max-width: 767px) 50vw, (max-width: 1099px) 50vw, 25vw" />
                 <figcaption>{item.caption}</figcaption>
               </figure>
             </Reveal>

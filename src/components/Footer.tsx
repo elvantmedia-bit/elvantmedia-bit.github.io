@@ -9,10 +9,10 @@ export function Footer() {
             <a className="wordmark" href="#top">
               Elvant <span>Media</span>
             </a>
-            <p>Website studio for independent UK Pilates and yoga studios.</p>
+            <p>Website studio for independent UK Pilates and yoga&nbsp;studios.</p>
           </div>
           <div>
-            <h2>Navigate</h2>
+            <p className="footer-label">Navigate</p>
             {NAV_LINKS.map((link) => (
               <a key={link.href} href={link.href}>
                 {link.label}
@@ -20,7 +20,7 @@ export function Footer() {
             ))}
           </div>
           <div>
-            <h2>Services</h2>
+            <p className="footer-label">Services</p>
             <a href="#services">Website design</a>
             <a href="#services">Website redesigns</a>
             <a href="#services">Booking integration</a>
@@ -28,7 +28,7 @@ export function Footer() {
             <a href="#pricing">Social media management</a>
           </div>
           <div>
-            <h2>Contact</h2>
+            <p className="footer-label">Contact</p>
             <a href={LINKS.email}>{LINKS.emailLabel}</a>
             <a href={LINKS.instagram} target="_blank" rel="noreferrer">
               {LINKS.instagramLabel}
@@ -42,8 +42,8 @@ export function Footer() {
           </div>
         </div>
         <p className="footer-legal">
-          © 2027 Elvant Media · UK-wide · Concept demonstrations on this site are fictional and are
-          not client projects. Studio photographs are from Pexels.
+          © 2027 Elvant Media · UK-wide · Concept demonstrations on&nbsp;this&nbsp;site are fictional
+          and&nbsp;are not client&nbsp;projects. Studio photographs are from&nbsp;Pexels.
         </p>
       </div>
     </footer>

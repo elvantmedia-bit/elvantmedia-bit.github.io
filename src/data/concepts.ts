@@ -96,7 +96,7 @@ export const CONCEPTS: Record<ConceptId, ConceptStudio> = {
   'minimal-yoga': {
     id: 'minimal-yoga',
     name: 'Field & Form',
-    styleLabel: 'Bright minimal community yoga',
+    styleLabel: 'Bright minimal yoga',
     location: 'Fictional studio · Leeds',
     kicker: 'Community yoga · daylight studio',
     headline: 'Come as you are.\nThe week is easy to read.',

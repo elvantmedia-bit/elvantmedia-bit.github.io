@@ -20,8 +20,8 @@ export function HowItWorks() {
               Then <span className="italic-accent">you decide.</span>
             </h2>
             <p className="lede">
-              The process is meant to feel easy and low-risk. You see the direction before any build
-              begins.
+              The process is meant to feel easy and low-risk. You see the direction before any
+              build&nbsp;begins.
             </p>
           </div>
         </Reveal>
@@ -53,13 +53,6 @@ export function HowItWorks() {
             <p className="price-kicker">Step {step.number} of 04</p>
             <h3>{step.title}</h3>
             <p>{step.copy}</p>
-            <ol className="step-progress" aria-hidden="true">
-              {STEPS.map((item, index) => (
-                <li key={item.number} className={index <= active ? 'is-done' : ''}>
-                  {item.number}
-                </li>
-              ))}
-            </ol>
           </div>
         </div>
       </div>

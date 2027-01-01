@@ -1,6 +1,4 @@
 export type StudioImageName =
-  | 'hero-poster'
-  | 'hero-composite'
   | 'hero-studio'
   | 'reformers-warm'
   | 'reformer-arches'
@@ -16,14 +14,16 @@ export type StudioImageName =
   | 'yoga-candle'
 
 const SMALL: Partial<Record<StudioImageName, true>> = {
-  'hero-poster': true,
-  'hero-composite': true,
   'reformers-warm': true,
   'reformer-arches': true,
+  'reformer-plant': true,
+  'straps-reformer': true,
   'studio-windows': true,
+  'rolled-mat': true,
+  'window-practice': true,
   'mats-light': true,
   'dark-reformer': true,
-  'straps-reformer': true,
+  'mat-detail': true,
   'yoga-studio': true,
   'yoga-candle': true,
 }
@@ -39,5 +39,5 @@ export function imageAvif(name: StudioImageName) {
 
 export function imageSrcSet(name: StudioImageName) {
   if (!SMALL[name]) return undefined
-  return `${imageSrc(name, 'sm')} 800w, ${imageSrc(name)} 1400w`
+  return `${imageSrc(name, 'sm')} 900w, ${imageSrc(name)} 1800w`
 }

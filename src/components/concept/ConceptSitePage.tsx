@@ -57,7 +57,7 @@ export function ConceptSitePage({ id, page }: ConceptSitePageProps) {
   return (
     <div className={`concept-site theme-${id}`}>
       <div className="concept-banner">
-        <p>Concept demonstration · fictional studio · not a client project</p>
+        <p>Concept demonstration · fictional studio · not a client&nbsp;project</p>
         <a href="#concept-work">Back to Elvant Media</a>
       </div>
 

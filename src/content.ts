@@ -27,15 +27,15 @@ export const FOUNDING = {
 export const PROBLEMS = [
   {
     title: 'The studio looks better in person',
-    copy: 'The rooms feel considered. The website still looks like it was finished in a hurry.',
+    copy: 'The rooms feel considered. The website still looks like it was finished in a\u00a0hurry.',
   },
   {
     title: 'The timetable is hard to find',
-    copy: 'Class times sit in a PDF, a highlight, or a buried page. New students leave before they book.',
+    copy: 'Class times sit in a PDF, a highlight, or a buried page. New students leave before they\u00a0book.',
   },
   {
     title: 'Booking takes too many steps',
-    copy: 'People should move from “this looks right” to your existing booking system without hunting.',
+    copy: 'People should move from “this looks right” to your existing booking system without\u00a0hunting.',
   },
   {
     title: 'The intro offer is easy to miss',
@@ -57,12 +57,12 @@ export const SERVICES = [
   {
     number: '03',
     title: 'Booking integration',
-    copy: 'Links into the booking system you already use, such as Mindbody, Momence, or TeamUp, once we have confirmed your setup.',
+    copy: 'Links into the booking system you already\u00a0use, such as Mindbody, Momence, or TeamUp, once we have confirmed your setup.',
   },
   {
     number: '04',
     title: 'Timetable presentation',
-    copy: 'Class times laid out so students can scan the week on a phone and know what to book.',
+    copy: 'Class times laid out so students can scan the week on a phone and know what to\u00a0book.',
   },
   {
     number: '05',
@@ -80,7 +80,7 @@ export const STEPS = [
   {
     number: '01',
     title: 'Tell us about your studio',
-    copy: 'Share your classes, booking system, and how you want the studio to feel online.',
+    copy: 'Share your classes, booking system, and how you want the studio to feel\u00a0online.',
   },
   {
     number: '02',
@@ -123,9 +123,9 @@ export const CARE_INCLUDES = [
   'Timetable changes',
   'Pricing changes',
   'Introductory offer updates',
-  'Updates taken from your latest Instagram posts',
+  'Updates taken from your latest Instagram\u00a0posts',
   'Routine website checks',
-  'Ongoing website support within an agreed scope',
+  'Ongoing website support within an agreed\u00a0scope',
 ] as const
 
 export const WHY = [
@@ -135,7 +135,7 @@ export const WHY = [
   },
   {
     title: 'Design that matches the room',
-    copy: 'A studio website should feel as considered as the space itself, on a phone and on a desktop.',
+    copy: 'A studio website should feel as considered as the space itself, on a\u00a0phone and on a\u00a0desktop.',
   },
   {
     title: 'Practical booking paths',

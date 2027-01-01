@@ -6,7 +6,7 @@ These photographs are atmospheric studio details. They are not photographs of El
 
 | File | Photographer | Source |
 | --- | --- | --- |
-| `reformers-warm`, `hero-poster`, `hero-studio`, `hero-composite`, `hero-composite-mobile` | Paulina Vargas | https://www.pexels.com/photo/modern-pilates-studio-with-reformers-36833354/ |
+| `reformers-warm`, `hero-studio` | Paulina Vargas | https://www.pexels.com/photo/modern-pilates-studio-with-reformers-36833354/ |
 | `reformer-arches` | Ahmet Kurt | https://www.pexels.com/photo/pilates-reformer-machine-in-a-studio-25599821/ |
 | `reformer-plant` | Ahmet Kurt | https://www.pexels.com/photo/pilates-tower-in-a-white-room-25599832/ |
 | `straps-reformer` | Ahmet Kurt | https://www.pexels.com/photo/woman-exercising-on-pilates-reformer-machine-25596677/ |
@@ -19,6 +19,6 @@ These photographs are atmospheric studio details. They are not photographs of El
 | `yoga-studio` | eran design | https://www.pexels.com/photo/modern-yoga-studio-interior-with-art-installation-35215418/ |
 | `yoga-candle` | Elina Fairytale | https://www.pexels.com/photo/woman-practicing-yoga-3822633/ |
 
-The hero uses that licensed studio photograph with a depth-map parallax treatment, plus an original laptop model made for this website. The laptop screen shows the fictional Mira Reformer concept website. None of these images are photographs of a client studio.
+The hero uses that licensed studio photograph as a calm full-bleed background. None of these images are photographs of a client studio.
 
 Optimised WebP and AVIF files live in `public/images/`.
