@@ -34,9 +34,9 @@ export function StudioDetails() {
             <h2>
               The website should feel
               <br />
-              as considered as{' '}
+              as considered{' '}
               <span className="heading-keep">
-                the <span className="italic-accent">room.</span>
+                as the <span className="italic-accent">room.</span>
               </span>
             </h2>
             <p className="lede">

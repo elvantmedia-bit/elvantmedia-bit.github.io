@@ -18,7 +18,7 @@ export function Pricing() {
             </h2>
             <p className="lede">
               The website build is a&nbsp;one&#8209;off&nbsp;founding&nbsp;price. Website Care is optional.
-              Social&nbsp;media&nbsp;management is available separately.
+              Social&nbsp;media&nbsp;management is&nbsp;available&nbsp;separately.
             </p>
           </div>
         </Reveal>
