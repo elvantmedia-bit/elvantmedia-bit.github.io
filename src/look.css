@@ -103,31 +103,29 @@ body {
 
 .hero .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-  gap: 2.5rem;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: 3rem;
   align-items: center;
 }
 
 .hero .hero-copy,
 .hero .hero-devices {
   grid-column: auto;
+  min-width: 0;
   max-width: none;
 }
 
 .hero-copy {
-  max-width: 34rem;
+  max-width: 28.5rem;
 }
 
 .hero h1 {
   margin: 0 0 1.15rem;
-  font-size: clamp(2.15rem, 3.5vw, 3.35rem);
-  line-height: 1.05;
+  max-width: 11.5em;
+  font-size: clamp(2.2rem, 3.3vw, 3.25rem);
+  line-height: 1.08;
   letter-spacing: -0.035em;
-}
-
-.hero h1 > span {
-  display: block;
-  white-space: nowrap;
+  text-wrap: pretty;
 }
 
 .hero .lede {
@@ -154,7 +152,8 @@ body {
   --shift-x: 0px;
   --shift-y: 0px;
   position: relative;
-  min-height: 28rem;
+  min-height: 30rem;
+  padding: 0.4rem 0 1.6rem;
   transform: perspective(1200px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
   transform-style: preserve-3d;
 }
@@ -163,37 +162,40 @@ body {
 .device-tablet,
 .device-phone {
   overflow: hidden;
-  border: 1px solid rgba(26, 24, 22, 0.16);
-  background: #fffdf9;
-  box-shadow: 0 18px 40px rgba(26, 24, 22, 0.08);
+  border: 1px solid rgba(26, 24, 22, 0.14);
+  background: #1a1816;
+  box-shadow: 0 22px 48px rgba(26, 24, 22, 0.14);
 }
 
 .device-browser {
   position: relative;
   z-index: 2;
-  width: min(100%, 30rem);
-  margin-left: 0;
+  width: calc(100% - 11.2rem);
   border-radius: 6px;
 }
 
 .device-tablet {
   position: absolute;
-  top: 1.1rem;
+  top: 1.4rem;
   right: 0;
   z-index: 1;
-  width: 12.5rem;
-  height: 16.5rem;
+  width: 13.6rem;
+  height: 17.6rem;
   border-radius: 6px;
-  transform: translate3d(calc(var(--shift-x) * -0.4), calc(var(--shift-y) * -0.3), 0);
+  transform: translate3d(calc(var(--shift-x) * -0.35), calc(var(--shift-y) * -0.25), 0);
+}
+
+.device-tablet .device-screen {
+  height: 100%;
 }
 
 .device-phone {
   position: absolute;
-  right: 1.1rem;
-  bottom: 1.4rem;
+  right: 10.4rem;
+  bottom: 0.2rem;
   z-index: 3;
-  width: 8.4rem;
-  height: 16.4rem;
+  width: 8.6rem;
+  height: 16.8rem;
   border-radius: 6px;
   transform: translate3d(var(--shift-x), var(--shift-y), 0);
 }
@@ -235,18 +237,83 @@ body {
 }
 
 .device-screen {
+  position: relative;
   height: calc(100% - 1.7rem);
   overflow: hidden;
 }
 
 .device-browser .device-screen {
-  height: 22.5rem;
+  height: 23.5rem;
 }
 
-.device-screen .site-preview {
+.device-photo picture,
+.device-photo img {
+  display: block;
+  width: 100%;
   height: 100%;
-  overflow: hidden;
-  font-size: 0.72rem;
+}
+
+.device-photo img {
+  object-fit: cover;
+}
+
+.device-photo-copy {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0.9rem 1rem 1rem;
+  background: rgba(26, 24, 22, 0.78);
+  color: #faf7f2;
+}
+
+.device-photo.is-dark .device-photo-copy {
+  background: rgba(26, 24, 22, 0.86);
+}
+
+.device-photo-copy p {
+  margin: 0 0 0.25rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.device-photo-copy .device-photo-headline {
+  margin: 0;
+  max-width: 16rem;
+  color: #faf7f2;
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  text-transform: none;
+}
+
+.device-tablet .device-photo-copy {
+  padding: 0.8rem 0.75rem 0.9rem 5.4rem;
+  text-align: right;
+}
+
+.device-tablet .device-photo-copy p {
+  letter-spacing: 0.08em;
+}
+
+.device-tablet .device-photo-copy .device-photo-headline {
+  max-width: none;
+  margin-left: auto;
+  font-size: 1.15rem;
+}
+
+.device-phone .device-photo-headline {
+  max-width: 7.2rem;
+  font-size: 1.15rem;
+}
+
+.device-browser .device-photo-copy {
+  padding-right: 9.6rem;
+}
+
+.device-browser .device-photo-copy .device-photo-headline {
+  max-width: 14.5rem;
 }
 
 .device-note {
@@ -376,9 +443,34 @@ body {
 
 .experience-layout {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, 38%) minmax(0, 60%);
+  justify-content: space-between;
   gap: 2rem;
   align-items: start;
+}
+
+.experience-layout .ba-slider {
+  grid-column: auto;
+  width: 100%;
+  min-width: 0;
+}
+
+.experience-layout .ba-frame {
+  height: 28rem;
+}
+
+.experience-layout .compare-site {
+  font-size: 0.95rem;
+}
+
+.experience-layout .compare-after h3 {
+  font-size: 1.7rem;
+}
+
+.experience-layout .compare-media,
+.experience-layout .compare-media picture,
+.experience-layout .compare-media img {
+  height: 10.5rem;
 }
 
 .services-strip {
@@ -556,27 +648,29 @@ body {
   align-items: start;
 }
 
-.enquiry-frame {
+.enquiry-card {
   margin-top: 1.5rem;
-  overflow: hidden;
+  padding: 1.6rem 1.5rem 1.5rem;
   border: 1px solid rgba(26, 24, 22, 0.1);
   border-radius: 6px;
   background: var(--paper);
 }
 
-.enquiry-embed {
-  display: block;
-  width: 100%;
-  min-height: 42rem;
-  border: 0;
-  background: var(--paper);
+.enquiry-card h3 {
+  margin: 0 0 0.6rem;
 }
 
-.enquiry-fallback {
+.enquiry-card p {
   margin: 0;
-  padding: 0.8rem 1rem 1rem;
-  color: var(--muted);
-  font-size: 0.9rem;
+  max-width: 46ch;
+  color: var(--espresso-soft);
+}
+
+.enquiry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.2rem;
 }
 
 .privacy-page {
@@ -630,17 +724,18 @@ body {
   background: var(--cream);
 }
 
-@media (max-width: 1099px) {
-  .hero h1 span {
-    white-space: normal;
-  }
-
+@media (max-width: 1023px) {
   .hero .hero-grid,
   .portfolio-band,
   .experience-layout,
   .pricing-layout,
   .about-layout {
     grid-template-columns: 1fr;
+  }
+
+  .hero-copy,
+  .hero h1 {
+    max-width: none;
   }
 
   .hero-devices {
@@ -657,14 +752,30 @@ body {
     margin: 0;
   }
 
+  .device-browser .device-screen {
+    height: 18rem;
+  }
+
+  .device-browser .device-photo-copy {
+    padding-right: 10.2rem;
+  }
+
+  .device-browser .device-photo-copy .device-photo-headline {
+    max-width: 11.5rem;
+  }
+
   .device-phone {
     position: relative;
     right: auto;
     bottom: auto;
     width: 9.5rem;
     height: 17rem;
-    margin: -3.5rem 0 0 auto;
+    margin: -2.4rem 0 0 auto;
     transform: none;
+  }
+
+  .experience-layout .ba-frame {
+    height: 26rem;
   }
 
   .device-note {
@@ -689,7 +800,7 @@ body {
   }
 }
 
-@media (min-width: 768px) and (max-width: 1099px) {
+@media (min-width: 768px) and (max-width: 1023px) {
   .portfolio-tiles,
   .pricing-band .price-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));

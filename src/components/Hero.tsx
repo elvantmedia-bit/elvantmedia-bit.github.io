@@ -6,11 +6,7 @@ export function Hero() {
     <section className="hero" id="top">
       <div className="wrap hero-grid">
         <div className="hero-copy">
-          <h1>
-            <span>Your studio deserves</span>
-            <span>a website as considered</span>
-            <span>as the experience you create.</span>
-          </h1>
+          <h1>Your studio deserves a website as considered as the experience you create.</h1>
           <p className="lede">
             Premium website design for independent Pilates and yoga studios across the UK.
             Clear timetables, booking links, and a first visit that is easy to find.

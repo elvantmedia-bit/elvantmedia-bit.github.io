@@ -184,18 +184,18 @@ function AfterHome() {
         <span>Classes · Timetable · Visit</span>
       </div>
       <div className="compare-after">
-        <div>
-          <p className="compare-place">Fictional studio · Bristol</p>
-          <h3>A quieter kind of strength.</h3>
-          <p>Reformer classes in a warm, considered room, with the week’s timetable and a clear way into booking.</p>
-          <span className="compare-cta">Book a class</span>
-        </div>
         <div className="compare-media">
           <StudioPhoto
             name="reformers-warm"
             alt="Warm reformer studio with a row of reformers in soft daylight"
             sizes="(max-width: 900px) 100vw, 28vw"
           />
+        </div>
+        <div>
+          <p className="compare-place">Fictional studio · Bristol</p>
+          <h3>A quieter kind of strength.</h3>
+          <p>Reformer classes in a warm, considered room, with the week’s timetable and a clear way into booking.</p>
+          <span className="compare-cta">Book a class</span>
         </div>
         <div className="compare-offer">
           <strong>New here?</strong>

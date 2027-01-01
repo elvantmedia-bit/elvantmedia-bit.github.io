@@ -1,6 +1,5 @@
 export const LINKS = {
   enquiry: 'https://airtable.com/appo6tKDIPuFjMwVE/pagEIXUM5m4bGKl7P/form',
-  enquiryEmbed: 'https://airtable.com/embed/appo6tKDIPuFjMwVE/pagEIXUM5m4bGKl7P/form',
   privacy: '#privacy',
   privacySource: 'https://docs.google.com/document/d/1BfcHfuJq2LjxLdyyHdyFlXBnwTvrDsZt0-4acLgSQzs/edit',
   email: 'mailto:elvantmedia@gmail.com',

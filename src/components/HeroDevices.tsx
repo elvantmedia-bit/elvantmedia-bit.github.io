@@ -1,5 +1,9 @@
 import { useEffect, useRef, type PointerEvent } from 'react'
-import { StudioSitePreview } from './StudioSitePreview'
+import { CONCEPTS } from '../data/concepts'
+import { StudioPhoto } from './StudioPhoto'
+
+const MIRA = CONCEPTS.reformer
+const NOOR = CONCEPTS['hot-yoga']
 
 export function HeroDevices() {
   const stageRef = useRef<HTMLDivElement>(null)
@@ -13,7 +17,7 @@ export function HeroDevices() {
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)')
-    const wide = window.matchMedia('(min-width: 980px)')
+    const wide = window.matchMedia('(min-width: 1024px)')
 
     const tick = () => {
       current.current.x += (target.current.x - current.current.x) * 0.12
@@ -53,9 +57,13 @@ export function HeroDevices() {
       onPointerLeave={handleLeave}
     >
       <div className="device-tablet" aria-hidden="true">
-        <div className="device-screen">
-          <StudioSitePreview view="home" mode="after" compact theme="botanical" />
-        </div>
+        <DeviceScreen
+          name={NOOR.heroImage}
+          alt={NOOR.galleryAlt}
+          brand={NOOR.name}
+          headline="A clear first visit."
+          tone="dark"
+        />
       </div>
       <div className="device-browser">
         <div className="browser-bar" aria-hidden="true">
@@ -64,17 +72,50 @@ export function HeroDevices() {
           <span className="browser-dot" />
           <span className="browser-url">mirareformer.example</span>
         </div>
-        <div className="device-screen">
-          <StudioSitePreview view="home" mode="after" theme="reformer" />
-        </div>
+        <DeviceScreen
+          name={MIRA.heroImage}
+          alt={MIRA.galleryAlt}
+          brand={MIRA.name}
+          headline={MIRA.headline}
+        />
       </div>
       <div className="device-phone" aria-hidden="true">
         <div className="phone-bar" />
-        <div className="device-screen">
-          <StudioSitePreview view="home" mode="after" compact theme="reformer" />
-        </div>
+        <DeviceScreen
+          name={MIRA.heroImage}
+          alt={MIRA.galleryAlt}
+          brand={MIRA.name}
+          headline="Book a class."
+          compact
+        />
       </div>
       <p className="device-note">Fictional concept studios</p>
+    </div>
+  )
+}
+
+function DeviceScreen({
+  name,
+  alt,
+  brand,
+  headline,
+  tone = 'light',
+  compact = false,
+}: {
+  name: typeof MIRA.heroImage
+  alt: string
+  brand: string
+  headline: string
+  tone?: 'light' | 'dark'
+  compact?: boolean
+}) {
+  return (
+    <div className={`device-screen device-photo ${tone === 'dark' ? 'is-dark' : ''} ${compact ? 'is-compact' : ''}`}>
+      <StudioPhoto name={name} alt={alt} sizes="(max-width: 1023px) 100vw, 36vw" eager />
+      <div className="device-photo-copy">
+        <p>{brand}</p>
+        <p className="device-photo-headline">{headline}</p>
+      </div>
     </div>
   )
 }
