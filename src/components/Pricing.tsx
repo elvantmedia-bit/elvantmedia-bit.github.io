@@ -17,7 +17,7 @@ export function Pricing() {
               stated <span className="italic-accent">plainly.</span>
             </h2>
             <p className="lede">
-              The website build is a one-off&nbsp;founding&nbsp;price. Website Care is optional.
+              The website build is a one&#8209;off&nbsp;founding&nbsp;price. Website Care is optional.
               Social&nbsp;media&nbsp;management is available separately.
             </p>
           </div>
@@ -36,7 +36,7 @@ export function Pricing() {
                 <p className="price-kicker">Founding studio offer</p>
                 <h3>Website build</h3>
                 <p className="price">
-                  £149 <span>one-off</span>
+                  £149 <span>one&#8209;off</span>
                 </p>
                 <p className="places">
                   First {FOUNDING.websitePlacesTotal} studios. {FOUNDING.websitePlacesRemaining} of{' '}

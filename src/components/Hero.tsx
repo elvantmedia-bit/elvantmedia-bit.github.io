@@ -6,7 +6,7 @@ const CARDS = [
   {
     kicker: 'Founding offer',
     title: 'Website build',
-    copy: '£149 one-off for the first 5 studios.',
+    copy: '£149 one\u2011off for the first 5 studios.',
   },
   {
     kicker: 'Timing',
@@ -131,7 +131,7 @@ export function Hero() {
             </span>
           </h1>
           <p className="lede">
-            Elvant Media builds websites for independent Pilates and yoga studios. Clear timetables,
+            Elvant Media builds websites for independent Pilates and yoga studios. Clear&nbsp;timetables,
             a&nbsp;visible intro offer, and a simple path into the booking system you already&nbsp;use.
           </p>
           <div className="hero-actions">
