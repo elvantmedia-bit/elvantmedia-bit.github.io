@@ -6,7 +6,7 @@ export function MobileCta() {
 
   useEffect(() => {
     const update = () => {
-      const covered = ['experience', 'how-it-works', 'pricing', 'enquire'].some((id) => {
+      const covered = ['concept-work', 'experience', 'how-it-works', 'pricing', 'enquire'].some((id) => {
         const node = document.getElementById(id)
         if (!node) return false
         const rect = node.getBoundingClientRect()

@@ -10,7 +10,7 @@ export const LINKS = {
 export const NAV_LINKS = [
   { href: '#problem', label: 'The problem' },
   { href: '#services', label: 'What we do' },
-  { href: '#experience', label: 'The work' },
+  { href: '#concept-work', label: 'The work' },
   { href: '#how-it-works', label: 'How it works' },
   { href: '#pricing', label: 'Pricing' },
   { href: '#faq', label: 'FAQ' },

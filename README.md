@@ -22,7 +22,13 @@ The production files are written to `dist/`. Vite is configured with `base: './'
 
 Hash routes keep extra pages on the same static site:
 
-- `#studio-demo` — fictional 3D studio website demonstration
+- `#concept-work` — gallery of fictional concept studio websites
+- `#concept-reformer` — Mira Reformer concept site
+- `#concept-hot-yoga` — Noor Heat concept site
+- `#concept-minimal-yoga` — Field & Form concept site
+- `#studio-demo` — redirects to the Mira Reformer concept site
+
+Image credits and the Pexels licence note are in `docs/image-credits.md`.
 
 Draft terms for later owner review are kept in `docs/draft-terms.md`. They are not published on the website.
 
