@@ -135,7 +135,7 @@ export const WHY = [
   },
   {
     title: 'Design that matches the room',
-    copy: 'A studio website should feel as considered as the space itself, on a phone and on a\u00a0desktop.',
+    copy: 'A studio website should feel as considered as the space itself, on a\u00a0phone and on a\u00a0desktop.',
   },
   {
     title: 'Practical booking paths',
