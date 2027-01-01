@@ -155,7 +155,10 @@ export function Hero() {
           ))}
         </div>
       </div>
-      <p className="wrap hero-note">Studio photograph used for atmosphere. Not a client&nbsp;project.</p>
+      <p className="wrap hero-note">
+        Studio photograph used for atmosphere.{' '}
+        <span className="heading-keep">Not a client project.</span>
+      </p>
     </section>
   )
 }

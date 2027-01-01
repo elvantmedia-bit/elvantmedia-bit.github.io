@@ -157,7 +157,7 @@ export const WHY = [
 
 export const FAQS = [
   {
-    question: 'What happens after\u00a0I\u00a0request a preview?',
+    question: 'What happens after I request a preview?',
     answer:
       'You send a short note about your studio through the enquiry form or by email. We use that to prepare a personalised website preview, then share it with you so you can decide whether you want to proceed.',
   },

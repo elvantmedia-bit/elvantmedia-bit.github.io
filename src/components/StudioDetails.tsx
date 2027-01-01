@@ -49,7 +49,7 @@ export function StudioDetails() {
           {DETAILS.map((item) => (
             <Reveal key={item.name}>
               <figure className="detail-card">
-                <StudioPhoto name={item.name} alt={item.alt} sizes="(max-width: 759px) 100vw, 25vw" />
+                <StudioPhoto name={item.name} alt={item.alt} sizes="(max-width: 767px) 50vw, (max-width: 1099px) 50vw, 25vw" />
                 <figcaption>{item.caption}</figcaption>
               </figure>
             </Reveal>
