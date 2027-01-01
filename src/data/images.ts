@@ -12,6 +12,8 @@ export type StudioImageName =
   | 'mats-light'
   | 'dark-reformer'
   | 'mat-detail'
+  | 'yoga-studio'
+  | 'yoga-candle'
 
 const SMALL: Partial<Record<StudioImageName, true>> = {
   'hero-poster': true,
@@ -22,6 +24,8 @@ const SMALL: Partial<Record<StudioImageName, true>> = {
   'mats-light': true,
   'dark-reformer': true,
   'straps-reformer': true,
+  'yoga-studio': true,
+  'yoga-candle': true,
 }
 
 export function imageSrc(name: StudioImageName, size: 'full' | 'sm' = 'full') {

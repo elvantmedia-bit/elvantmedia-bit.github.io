@@ -38,8 +38,8 @@ export function Pricing() {
                 £149 <span>one-off</span>
               </p>
               <p className="places">
-                {FOUNDING.websitePlacesRemaining} of {FOUNDING.websitePlacesTotal} founding website
-                spaces remaining
+                First {FOUNDING.websitePlacesTotal} studios · {FOUNDING.websitePlacesRemaining} of{' '}
+                {FOUNDING.websitePlacesTotal} spaces remaining
               </p>
               <a className="btn btn-light" href={LINKS.enquiry} target="_blank" rel="noreferrer">
                 Get your free website preview
@@ -57,12 +57,12 @@ export function Pricing() {
               <p className="price-kicker">Founding care offer</p>
               <h3>Website Care</h3>
               <p className="price">
-                £8.99 <span>/month</span>
+                £8.99<span>/month</span>
               </p>
               <p className="price-was">Standard price £19/month</p>
               <p className="places">
-                {FOUNDING.carePlacesRemaining} of {FOUNDING.carePlacesTotal} founding care spaces
-                remaining
+                First {FOUNDING.carePlacesTotal} studios · {FOUNDING.carePlacesRemaining} of{' '}
+                {FOUNDING.carePlacesTotal} spaces remaining
               </p>
               <a className="btn btn-secondary" href={LINKS.enquiry} target="_blank" rel="noreferrer">
                 Ask about Website Care
@@ -80,8 +80,8 @@ export function Pricing() {
             <article className="price-card">
               <p className="price-kicker">Optional extra</p>
               <h3>Social media</h3>
-              <p className="price">Quoted</p>
-              <p className="price-was">Available as an additional service</p>
+              <p className="price price-plain">Available separately</p>
+              <p className="price-was">Quoted before any work starts</p>
               <a className="btn btn-secondary" href={LINKS.enquiry} target="_blank" rel="noreferrer">
                 Enquire about social
               </a>
@@ -129,7 +129,7 @@ export function Pricing() {
 
         <div className="social-note">
           <strong>Referral reward.</strong> If a studio you refer becomes a Website Care client, you
-          receive one free month of the update plan.
+          receive one free month of Website Care.
         </div>
         <p className="price-footnote">
           Founding availability is updated by hand.{' '}

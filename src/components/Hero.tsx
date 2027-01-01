@@ -65,9 +65,10 @@ export function Hero() {
           <div className="hero-copy">
             <p className="eyebrow">Website studio · Pilates & yoga · UK</p>
             <h1>
-              Websites that move
-              <br />
-              your studio <span className="italic-accent">forward.</span>
+              <span>Websites that move</span>{' '}
+              <span>
+                your studio <span className="italic-accent">forward.</span>
+              </span>
             </h1>
             <p className="lede">
               Elvant Media builds websites for independent Pilates and yoga studios. Clear timetables,
@@ -82,7 +83,7 @@ export function Hero() {
               </a>
             </div>
             <p className="hero-meta">
-              <span>Free personal preview</span>
+              <span>Free personalised preview</span>
               <span>Founding website build £149</span>
               <span>No obligation to proceed</span>
             </p>
@@ -113,7 +114,7 @@ export function Hero() {
                 />
               </picture>
               <p className="hero-caption">
-                Concept demonstration · fictional studio website, not a client project
+                Fictional concept website, not a client project
               </p>
             </div>
           )}
@@ -122,9 +123,12 @@ export function Hero() {
         {cinematic ? (
           <>
             <p className="hero-caption">
-              Concept demonstration · fictional studio website, not a client project
+              Fictional concept website, not a client project
             </p>
-            <p className="hero-scroll-hint">Scroll to move through the studio website</p>
+            <p className="hero-scroll-hint" aria-hidden="true">
+              <span className="hero-scroll-line" />
+              Scroll
+            </p>
           </>
         ) : null}
       </div>

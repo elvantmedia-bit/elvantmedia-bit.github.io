@@ -36,7 +36,7 @@ export function ConceptSitePage({ id, page }: ConceptSitePageProps) {
 
   useEffect(() => {
     document.title = `${studio.name} · concept demonstration · Elvant Media`
-    window.scrollTo(0, 0)
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
     setMenuOpen(false)
     setHandedOff(false)
     return () => {
@@ -57,7 +57,7 @@ export function ConceptSitePage({ id, page }: ConceptSitePageProps) {
   return (
     <div className={`concept-site theme-${id}`}>
       <div className="concept-banner">
-        <p>Concept demonstration · fictional studio · not a client</p>
+        <p>Concept demonstration · fictional studio · not a client project</p>
         <a href="#concept-work">Back to Elvant Media</a>
       </div>
 
@@ -108,7 +108,11 @@ export function ConceptSitePage({ id, page }: ConceptSitePageProps) {
               <div className="concept-wrap concept-hero-grid">
                 <div>
                   <p className="concept-kicker">{studio.kicker}</p>
-                  <h1>{studio.headline}</h1>
+                  <h1>
+                    {studio.headline.split('\n').map((line) => (
+                      <span key={line}>{line}</span>
+                    ))}
+                  </h1>
                   <p className="concept-lede">{studio.lede}</p>
                   <div className="concept-actions">
                     <a className="concept-btn" href={conceptHash(id, 'booking')}>
@@ -162,7 +166,7 @@ export function ConceptSitePage({ id, page }: ConceptSitePageProps) {
                 <figure className="concept-detail-media">
                   <StudioPhoto
                     name={studio.detailImage}
-                    alt={`${studio.name} studio detail`}
+                    alt={studio.detailAlt}
                     sizes="(max-width: 759px) 100vw, 46vw"
                   />
                 </figure>
@@ -182,7 +186,7 @@ export function ConceptSitePage({ id, page }: ConceptSitePageProps) {
               <p className="concept-kicker">Timetable</p>
               <h1>The week, laid out clearly.</h1>
               <p className="concept-lede">
-                Choose a class to continue to the booking hand-off. Times below are fictional.
+                Choose a class to continue to the booking hand&#8209;off. Times below are fictional.
               </p>
               <div className="concept-days">
                 {days.map((group) => (
@@ -195,7 +199,7 @@ export function ConceptSitePage({ id, page }: ConceptSitePageProps) {
                             <span>{item.time}</span>
                             <strong>{item.name}</strong>
                             <em>
-                              {item.length} · {item.teacher}
+                              {item.length}
                             </em>
                           </button>
                         </li>
@@ -209,7 +213,7 @@ export function ConceptSitePage({ id, page }: ConceptSitePageProps) {
         ) : null}
 
         {page === 'offer' ? (
-          <section className="concept-section">
+          <section className="concept-section concept-offer-page">
             <div className="concept-wrap concept-split">
               <div>
                 <p className="concept-kicker">Intro offer</p>

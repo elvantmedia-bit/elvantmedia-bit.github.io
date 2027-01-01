@@ -21,7 +21,9 @@ export function Experience() {
   const can3d = useCanUseHero3D()
   const [view, setView] = useState<PreviewView>('home')
   const [mode, setMode] = useState<PreviewMode>('after')
-  const [device, setDevice] = useState<'desktop' | 'mobile'>('desktop')
+  const [device, setDevice] = useState<'desktop' | 'mobile'>(() =>
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 759px)').matches ? 'mobile' : 'desktop',
+  )
   const [tilt, setTilt] = useState({ x: 0, y: 0 })
 
   function handleMove(event: PointerEvent<HTMLDivElement>) {

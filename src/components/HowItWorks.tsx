@@ -13,7 +13,9 @@ export function HowItWorks() {
           <p className="eyebrow">How it works</p>
           <div className="section-head">
             <h2>
-              Four steps. A free preview.
+              Four steps.
+              <br />
+              A free preview.
               <br />
               Then <span className="italic-accent">you decide.</span>
             </h2>

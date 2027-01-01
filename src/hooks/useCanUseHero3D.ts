@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 function detectHero3D() {
   if (typeof window === 'undefined') return false
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false
-  if (window.matchMedia('(max-width: 899px)').matches) return false
+  if (window.matchMedia('(max-width: 1023px)').matches) return false
   if (window.matchMedia('(pointer: coarse)').matches) return false
 
   const nav = navigator as Navigator & {
@@ -31,7 +31,7 @@ export function useCanUseHero3D() {
 
     const queries = [
       window.matchMedia('(prefers-reduced-motion: reduce)'),
-      window.matchMedia('(max-width: 899px)'),
+      window.matchMedia('(max-width: 1023px)'),
       window.matchMedia('(pointer: coarse)'),
     ]
     queries.forEach((query) => query.addEventListener('change', update))

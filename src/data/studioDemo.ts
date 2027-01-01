@@ -12,19 +12,19 @@ export const STUDIO_THEME_PACKS: Record<StudioTheme, StudioThemePack> = {
   reformer: {
     id: 'reformer',
     label: 'Warm Reformer',
-    studioName: 'Solis Reformer',
-    location: 'London, UK',
+    studioName: 'Mira Reformer',
+    location: 'Bristol, UK',
   },
   botanical: {
     id: 'botanical',
-    label: 'Botanical Yoga',
-    studioName: 'Solis Botanical',
-    location: 'London, UK',
+    label: 'Heated Yoga',
+    studioName: 'Noor Heat',
+    location: 'Manchester, UK',
   },
   loft: {
     id: 'loft',
-    label: 'Minimalist Loft',
-    studioName: 'Solis Loft',
-    location: 'London, UK',
+    label: 'Community Yoga',
+    studioName: 'Field & Form',
+    location: 'Leeds, UK',
   },
 }

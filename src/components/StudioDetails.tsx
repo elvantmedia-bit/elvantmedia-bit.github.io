@@ -4,8 +4,8 @@ import { StudioPhoto } from './StudioPhoto'
 const DETAILS = [
   {
     name: 'straps-reformer' as const,
-    alt: 'Hands holding reformer straps during a Pilates class',
-    caption: 'Hands on the straps',
+    alt: 'Person lying on a reformer and holding the straps',
+    caption: 'A reformer session',
   },
   {
     name: 'rolled-mat' as const,
@@ -19,8 +19,8 @@ const DETAILS = [
   },
   {
     name: 'mat-detail' as const,
-    alt: 'Close-up of a rolled yoga mat on cushions',
-    caption: 'Texture, light, and cloth',
+    alt: 'Close-up of a rolled blue yoga mat on patterned cushions',
+    caption: 'A rolled mat on cushions',
   },
 ]
 
@@ -32,13 +32,13 @@ export function StudioDetails() {
           <p className="eyebrow">Studio detail</p>
           <div className="section-head">
             <h2>
-              The room should feel
+              The website should feel
               <br />
-              as considered as the <span className="italic-accent">website.</span>
+              as considered as the <span className="italic-accent">room.</span>
             </h2>
             <p className="lede">
-              Calm, close photographs of studio materials. These images set the atmosphere. They are
-              not client work.
+              Photographs of studio rooms, equipment, and practice. These images set the atmosphere.
+              They are not client work.
             </p>
           </div>
         </Reveal>

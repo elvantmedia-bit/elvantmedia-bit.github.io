@@ -16,7 +16,9 @@ These photographs are atmospheric studio details. They are not photographs of El
 | `mats-light` | Yan Krukau | https://www.pexels.com/photo/a-person-in-beige-leggings-tip-toeing-on-a-yoga-mat-8436687/ |
 | `dark-reformer` | khezez \| خزاز | https://www.pexels.com/photo/woman-practicing-pilates-on-reformer-machine-35553893/ |
 | `mat-detail` | Alexey Demidov | https://www.pexels.com/photo/close-up-shot-of-rolled-yoga-mat-9325341/ |
+| `yoga-studio` | eran design | https://www.pexels.com/photo/modern-yoga-studio-interior-with-art-installation-35215418/ |
+| `yoga-candle` | Elina Fairytale | https://www.pexels.com/photo/woman-practicing-yoga-3822633/ |
 
-The hero uses that licensed studio photograph with a depth-map parallax treatment, plus an original Three.js laptop model made for this website. The laptop screen shows the fictional Mira Reformer concept website. None of these images are photographs of a client studio.
+The hero uses that licensed studio photograph with a depth-map parallax treatment, plus an original laptop model made for this website. The laptop screen shows the fictional Mira Reformer concept website. None of these images are photographs of a client studio.
 
 Optimised WebP and AVIF files live in `public/images/`.

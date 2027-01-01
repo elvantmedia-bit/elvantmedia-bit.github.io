@@ -11,9 +11,9 @@ export function ConceptWork() {
           <p className="eyebrow">Our concept work</p>
           <div className="section-head">
             <h2>
-              Three studio websites,
+              Three studio websites, each
               <br />
-              each with a different <span className="italic-accent">room.</span>
+              with a different <span className="italic-accent">room.</span>
             </h2>
             <p className="lede">
               These are fictional concept demonstrations, not client projects. Open a site, move

@@ -30,7 +30,7 @@ Once all required studio information has been received, the usual aim is to deli
 
 ## Referrals
 
-If a studio you refer becomes a Website Care client, you receive one free month of the update plan.
+If a studio you refer becomes a Website Care client, you receive one free month of Website Care.
 
 ## Booking systems
 

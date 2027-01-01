@@ -7,7 +7,6 @@ import { FAQ } from './components/FAQ'
 import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
 import { HowItWorks } from './components/HowItWorks'
-import { MobileCta } from './components/MobileCta'
 import { Nav } from './components/Nav'
 import { Pricing } from './components/Pricing'
 import { Problem } from './components/Problem'
@@ -37,12 +36,28 @@ export default function App() {
       window.scrollTo(0, 0)
       return
     }
-    const frame = window.requestAnimationFrame(() => {
+    const apply = () => {
       document.body.style.overflow = ''
-      document.getElementById(id)?.scrollIntoView({ behavior: 'instant', block: 'start' })
+      const node = document.getElementById(id)
+      if (node) {
+        const navHeight = document.querySelector('.site-nav')?.getBoundingClientRect().height ?? 0
+        const top = node.getBoundingClientRect().top + window.scrollY - navHeight
+        window.scrollTo({ top: Math.max(top, 0), behavior: 'instant' })
+      }
       window.dispatchEvent(new Event('scroll'))
-    })
-    return () => window.cancelAnimationFrame(frame)
+    }
+    const frame = window.requestAnimationFrame(apply)
+    const hero = document.getElementById('top')
+    const observer = hero ? new ResizeObserver(() => apply()) : null
+    if (hero && observer) observer.observe(hero)
+    const retry = window.setTimeout(apply, 480)
+    const stop = window.setTimeout(() => observer?.disconnect(), 1600)
+    return () => {
+      window.cancelAnimationFrame(frame)
+      window.clearTimeout(retry)
+      window.clearTimeout(stop)
+      observer?.disconnect()
+    }
   }, [concept, hash, legacyDemo])
 
   if (concept || legacyDemo) {
@@ -69,7 +84,7 @@ export default function App() {
             </div>
           }
         >
-          {concept ? <ConceptSitePage id={concept.id} page={concept.page} /> : null}
+          {concept ? <ConceptSitePage key={concept.id} id={concept.id} page={concept.page} /> : null}
         </Suspense>
       </>
     )
@@ -77,13 +92,20 @@ export default function App() {
 
   return (
     <>
-      <a className="skip-link" href="#main">
+      <a
+        className="skip-link"
+        href="#main"
+        onClick={(event) => {
+          event.preventDefault()
+          document.getElementById('main')?.focus()
+        }}
+      >
         Skip to content
       </a>
       <div className="grain" aria-hidden="true" />
       <CustomCursor />
       <Nav />
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <Hero />
         <Problem />
         <StudioDetails />
@@ -97,7 +119,6 @@ export default function App() {
         <Closing />
       </main>
       <Footer />
-      <MobileCta />
     </>
   )
 }
