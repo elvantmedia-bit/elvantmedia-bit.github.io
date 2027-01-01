@@ -13,7 +13,7 @@ export function Experience() {
   const [view, setView] = useState<PreviewView>('home')
   const [mode, setMode] = useState<PreviewMode>('after')
   const [device, setDevice] = useState<'desktop' | 'mobile'>(() =>
-    typeof window !== 'undefined' && window.matchMedia('(max-width: 759px)').matches ? 'mobile' : 'desktop',
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 899px)').matches ? 'mobile' : 'desktop',
   )
 
   return (

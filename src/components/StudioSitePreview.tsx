@@ -29,7 +29,7 @@ const THEME_COPY: Record<
     brand: 'Mira Reformer',
     place: 'Fictional studio · Bristol',
     headline: 'A quieter kind of strength.',
-    lede: 'Reformer classes in a warm, considered room. The week’s timetable, a first-visit offer, and a clear way into booking.',
+    lede: 'Reformer classes in a warm, considered room. The week’s timetable, a first-visit offer, and a clear way into\u00a0booking.',
     image: 'reformers-warm',
     imageAlt: 'Warm reformer studio with a row of reformers in soft daylight',
   },

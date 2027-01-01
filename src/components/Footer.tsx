@@ -9,7 +9,7 @@ export function Footer() {
             <a className="wordmark" href="#top">
               Elvant <span>Media</span>
             </a>
-            <p>Website studio for independent UK Pilates and yoga studios.</p>
+            <p>Website studio for independent UK Pilates and yoga&nbsp;studios.</p>
           </div>
           <div>
             <p className="footer-label">Navigate</p>

@@ -592,7 +592,7 @@ h3,
   align-content: start;
   gap: 0.75rem;
   height: 100%;
-  padding: 1.5rem 1.35rem;
+  padding: 1.5rem;
 }
 
 .problem-card p,
@@ -750,7 +750,7 @@ h3,
 
 .monitor {
   width: 100%;
-  padding: 0.5rem;
+  padding: 1px;
 }
 
 .monitor .site-preview {
@@ -850,7 +850,7 @@ h3,
 
 .phone {
   width: min(22.5rem, 100%);
-  padding: 0.5rem;
+  padding: 1px;
 }
 
 .phone-screen {
@@ -1065,29 +1065,6 @@ h3,
   color: var(--sage);
 }
 
-.step-progress {
-  display: flex;
-  gap: 0.45rem;
-  margin: auto 0 0;
-  padding: 1.5rem 0 0;
-  list-style: none;
-}
-
-.step-progress li {
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border: 1px solid rgba(250, 247, 242, 0.48);
-  color: rgba(250, 247, 242, 0.92);
-  font-size: 0.72rem;
-}
-
-.step-progress li.is-done {
-  border-color: var(--sage);
-  color: var(--paper);
-}
-
 .founding-strip {
   margin: 1.5rem 0 0;
   color: var(--espresso-soft);
@@ -1102,7 +1079,7 @@ h3,
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 1.5rem 1.35rem 1.4rem;
+  padding: 1.5rem;
 }
 
 .price-card.featured {

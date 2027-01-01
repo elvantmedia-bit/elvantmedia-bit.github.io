@@ -27,7 +27,7 @@ export const FOUNDING = {
 export const PROBLEMS = [
   {
     title: 'The studio looks better in person',
-    copy: 'The rooms feel considered. The website still looks like it was finished in a hurry.',
+    copy: 'The rooms feel considered. The website still looks like it was finished in a\u00a0hurry.',
   },
   {
     title: 'The timetable is hard to find',
@@ -123,9 +123,9 @@ export const CARE_INCLUDES = [
   'Timetable changes',
   'Pricing changes',
   'Introductory offer updates',
-  'Updates taken from your latest Instagram posts',
+  'Updates taken from your latest Instagram\u00a0posts',
   'Routine website checks',
-  'Ongoing website support within an agreed scope',
+  'Ongoing website support within an agreed\u00a0scope',
 ] as const
 
 export const WHY = [

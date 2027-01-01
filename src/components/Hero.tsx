@@ -25,16 +25,13 @@ function useHeroMotion() {
   const [enabled, setEnabled] = useState(false)
 
   useEffect(() => {
-    const fine = window.matchMedia('(pointer: fine)')
     const wide = window.matchMedia('(min-width: 768px)')
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const update = () => setEnabled(fine.matches && wide.matches && !motion.matches && !reduced)
+    const update = () => setEnabled(wide.matches && !motion.matches && !reduced)
     update()
-    fine.addEventListener('change', update)
     wide.addEventListener('change', update)
     motion.addEventListener('change', update)
     return () => {
-      fine.removeEventListener('change', update)
       wide.removeEventListener('change', update)
       motion.removeEventListener('change', update)
     }
@@ -79,7 +76,7 @@ export function Hero() {
   }, [motion])
 
   function handleMove(event: PointerEvent<HTMLElement>) {
-    if (!motion) return
+    if (!motion || event.pointerType === 'touch') return
     const rect = event.currentTarget.getBoundingClientRect()
     target.current = {
       x: (event.clientX - rect.left) / rect.width,
@@ -177,7 +174,7 @@ function HeroCard({
   const ref = useRef<HTMLElement>(null)
 
   function handleMove(event: PointerEvent<HTMLElement>) {
-    if (!interactive || !ref.current) return
+    if (!interactive || !ref.current || event.pointerType === 'touch') return
     const rect = ref.current.getBoundingClientRect()
     const x = (event.clientX - rect.left) / rect.width - 0.5
     const y = (event.clientY - rect.top) / rect.height - 0.5
