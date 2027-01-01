@@ -17,7 +17,7 @@ export function Pricing() {
               stated <span className="italic-accent">plainly.</span>
             </h2>
             <p className="lede">
-              The website build is a one-off founding price. Website Care is optional.
+              The website build is a one-off founding&nbsp;price. Website Care is optional.
               Social&nbsp;media&nbsp;management is available separately.
             </p>
           </div>
@@ -92,7 +92,7 @@ export function Pricing() {
                 Enquire about social
               </a>
               <ul>
-                <li>Optional social media&nbsp;management</li>
+                <li>Optional social&nbsp;media management</li>
                 <li>Not included in the website&nbsp;build</li>
                 <li>Not included in Website Care</li>
                 <li>Scope and price agreed before any work&nbsp;starts</li>

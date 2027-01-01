@@ -31,11 +31,11 @@ export const PROBLEMS = [
   },
   {
     title: 'The timetable is hard to find',
-    copy: 'Class times sit in a PDF, a highlight, or a buried page. New students leave before they book.',
+    copy: 'Class times sit in a PDF, a highlight, or a buried page. New students leave before they\u00a0book.',
   },
   {
     title: 'Booking takes too many steps',
-    copy: 'People should move from “this looks right” to your existing booking system without hunting.',
+    copy: 'People should move from “this looks right” to your existing booking system without\u00a0hunting.',
   },
   {
     title: 'The intro offer is easy to miss',
