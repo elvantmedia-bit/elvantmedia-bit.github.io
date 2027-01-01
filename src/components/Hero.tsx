@@ -58,14 +58,14 @@ export function Hero() {
     }
 
     const tick = () => {
-      current.current.x += (target.current.x - current.current.x) * 0.08
-      current.current.y += (target.current.y - current.current.y) * 0.08
+      current.current.x += (target.current.x - current.current.x) * 0.12
+      current.current.y += (target.current.y - current.current.y) * 0.12
       const x = current.current.x
       const y = current.current.y
       node.style.setProperty('--spot-x', `${(x * 100).toFixed(2)}%`)
       node.style.setProperty('--spot-y', `${(y * 100).toFixed(2)}%`)
-      const photoX = Math.max(-5, Math.min(5, (x - 0.5) * 10))
-      const photoY = Math.max(-4, Math.min(4, (y - 0.5) * 8))
+      const photoX = Math.max(-12, Math.min(12, (x - 0.5) * 24))
+      const photoY = Math.max(-8, Math.min(8, (y - 0.5) * 16))
       node.style.setProperty('--photo-x', `${photoX.toFixed(2)}px`)
       node.style.setProperty('--photo-y', `${photoY.toFixed(2)}px`)
       frame.current = window.requestAnimationFrame(tick)
@@ -178,9 +178,9 @@ function HeroCard({
     const rect = ref.current.getBoundingClientRect()
     const x = (event.clientX - rect.left) / rect.width - 0.5
     const y = (event.clientY - rect.top) / rect.height - 0.5
-    const tiltY = Math.max(-3, Math.min(3, x * 6))
-    const tiltX = Math.max(-3, Math.min(3, -y * 6))
-    ref.current.style.transform = `perspective(900px) rotateY(${tiltY.toFixed(2)}deg) rotateX(${tiltX.toFixed(2)}deg) translateY(-4px)`
+    const tiltY = Math.max(-5, Math.min(5, x * 10))
+    const tiltX = Math.max(-5, Math.min(5, -y * 10))
+    ref.current.style.transform = `perspective(900px) rotateY(${tiltY.toFixed(2)}deg) rotateX(${tiltX.toFixed(2)}deg) translateY(-8px)`
   }
 
   function handleLeave() {
