@@ -1,5 +1,7 @@
 export type StudioImageName =
   | 'hero-poster'
+  | 'hero-composite'
+  | 'hero-studio'
   | 'reformers-warm'
   | 'reformer-arches'
   | 'reformer-plant'
@@ -13,6 +15,7 @@ export type StudioImageName =
 
 const SMALL: Partial<Record<StudioImageName, true>> = {
   'hero-poster': true,
+  'hero-composite': true,
   'reformers-warm': true,
   'reformer-arches': true,
   'studio-windows': true,

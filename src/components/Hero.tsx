@@ -4,7 +4,6 @@ import { useCanUseHero3D } from '../hooks/useCanUseHero3D'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import { CanvasGuard } from './CanvasGuard'
 import { StudioPhoto } from './StudioPhoto'
-import { StudioSitePreview } from './StudioSitePreview'
 
 const HeroScene = lazy(() =>
   import('./HeroScene').then((module) => ({ default: module.HeroScene })),
@@ -16,13 +15,9 @@ export function Hero() {
   const heroRef = useRef<HTMLElement>(null)
   const progressRef = useRef(0)
   const [sceneReady, setSceneReady] = useState(false)
-  const [mockupVisible, setMockupVisible] = useState(true)
 
   useEffect(() => {
-    if (!can3d || reduced) {
-      setMockupVisible(true)
-      return
-    }
+    if (!can3d || reduced) return
 
     const update = () => {
       const node = heroRef.current
@@ -31,7 +26,6 @@ export function Hero() {
       const travel = Math.max(node.offsetHeight - window.innerHeight, 1)
       const progress = Math.min(Math.max(-rect.top / travel, 0), 1)
       progressRef.current = progress
-      setMockupVisible(progress > 0.28)
     }
 
     update()
@@ -48,6 +42,25 @@ export function Hero() {
   return (
     <section className={`hero ${cinematic ? 'is-cinematic' : ''}`} id="top" ref={heroRef}>
       <div className="hero-pin">
+        {cinematic ? (
+          <div className="hero-backdrop">
+            <div className={`hero-poster ${sceneReady ? 'is-hidden' : ''}`}>
+              <StudioPhoto
+                name="hero-studio"
+                alt="Warm reformer studio with a row of reformers in soft daylight"
+                eager
+                sizes="100vw"
+              />
+            </div>
+            <CanvasGuard>
+              <Suspense fallback={null}>
+                <HeroScene progressRef={progressRef} onReady={() => setSceneReady(true)} />
+              </Suspense>
+            </CanvasGuard>
+            <div className="hero-grade" aria-hidden="true" />
+          </div>
+        ) : null}
+
         <div className="wrap hero-grid">
           <div className="hero-copy">
             <p className="eyebrow">Website studio · Pilates & yoga · UK</p>
@@ -75,40 +88,45 @@ export function Hero() {
             </p>
           </div>
 
-          <div className="hero-visual">
-            <div className={`hero-poster ${sceneReady && cinematic ? 'is-hidden' : ''}`}>
-              <StudioPhoto
-                name="hero-poster"
-                alt="Warm reformer studio with a row of reformers in soft daylight"
-                eager
-                sizes="(max-width: 899px) 100vw, 48vw"
-              />
+          {cinematic ? (
+            <div className="hero-visual-spacer" aria-hidden="true" />
+          ) : (
+            <div className="hero-visual">
+              <picture>
+                <source
+                  media="(max-width: 899px)"
+                  type="image/avif"
+                  srcSet="./images/hero-composite-mobile.avif"
+                />
+                <source
+                  media="(max-width: 899px)"
+                  type="image/webp"
+                  srcSet="./images/hero-composite-mobile.webp"
+                />
+                <source type="image/avif" srcSet="./images/hero-composite.avif" />
+                <img
+                  src="./images/hero-composite.webp"
+                  alt="Studio photograph with a laptop showing the Mira Reformer concept website"
+                  width={1600}
+                  height={1066}
+                  decoding="async"
+                />
+              </picture>
+              <p className="hero-caption">
+                Concept demonstration · fictional studio website, not a client project
+              </p>
             </div>
-            {cinematic ? (
-              <CanvasGuard>
-                <Suspense fallback={null}>
-                  <HeroScene progressRef={progressRef} onReady={() => setSceneReady(true)} />
-                </Suspense>
-              </CanvasGuard>
-            ) : null}
-            <div className={`hero-mockup ${mockupVisible ? 'is-visible' : ''}`}>
-              <div className="monitor">
-                <div className="monitor-bar" aria-hidden="true">
-                  <span />
-                  <span />
-                  <span />
-                </div>
-                <div className="monitor-screen">
-                  <StudioSitePreview view="home" mode="after" />
-                </div>
-              </div>
-            </div>
+          )}
+        </div>
+
+        {cinematic ? (
+          <>
             <p className="hero-caption">
               Concept demonstration · fictional studio website, not a client project
             </p>
-            {cinematic ? <p className="hero-scroll-hint">Scroll to walk through the studio</p> : null}
-          </div>
-        </div>
+            <p className="hero-scroll-hint">Scroll to move through the studio website</p>
+          </>
+        ) : null}
       </div>
     </section>
   )
