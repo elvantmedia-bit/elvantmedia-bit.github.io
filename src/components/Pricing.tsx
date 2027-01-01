@@ -92,7 +92,7 @@ export function Pricing() {
                 Enquire about social
               </a>
               <ul>
-                <li>Optional social&nbsp;media&nbsp;management</li>
+                <li>Social&nbsp;media&nbsp;management</li>
                 <li>Not included in the website&nbsp;build</li>
                 <li>Not included in Website Care</li>
                 <li>Scope and price agreed before any work&nbsp;starts</li>
