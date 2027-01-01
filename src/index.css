@@ -1562,6 +1562,12 @@ h3,
   }
 }
 
+@media (max-width: 389px) {
+  .step-tab {
+    padding-inline: 0.6rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
