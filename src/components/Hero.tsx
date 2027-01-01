@@ -16,7 +16,7 @@ const CARDS = [
   {
     kicker: 'On a phone',
     title: 'Clear to book',
-    copy: 'Timetable, intro offer, and booking link, clear on every\u00a0phone.',
+    copy: 'Timetable, intro offer, and booking\u00a0link, clear on every\u00a0phone.',
   },
 ] as const
 
@@ -132,7 +132,7 @@ export function Hero() {
           </h1>
           <p className="lede">
             Elvant Media builds websites for independent Pilates and yoga studios. Clear&nbsp;timetables,
-            a&nbsp;visible intro offer, and a simple path into the booking system you&nbsp;already&nbsp;use.
+            a&nbsp;visible intro offer, and a simple path into the booking&nbsp;system you&nbsp;already&nbsp;use.
           </p>
           <div className="hero-actions">
             <a className="btn btn-primary" href={LINKS.enquiry} target="_blank" rel="noreferrer">
