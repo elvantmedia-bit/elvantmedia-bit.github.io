@@ -1335,20 +1335,6 @@ h3,
     grid-column: span 6;
   }
 
-  .timeline {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    align-items: stretch;
-  }
-
-  .step-tabs {
-    height: 100%;
-    grid-template-rows: repeat(4, minmax(0, 1fr));
-  }
-
-  .step-panel {
-    height: 100%;
-  }
-
   .preview-links {
     display: flex;
   }
@@ -1368,6 +1354,20 @@ h3,
 }
 
 @media (min-width: 980px) {
+  .timeline {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: stretch;
+  }
+
+  .step-tabs {
+    height: 100%;
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+  }
+
+  .step-panel {
+    height: 100%;
+  }
+
   .nav-links,
   .nav-cta {
     display: flex;
