@@ -16,8 +16,9 @@ export function ConceptWork() {
               with a different <span className="italic-accent">room.</span>
             </h2>
             <p className="lede">
-              These are fictional concept demonstrations, not client projects. Open a site, move
-              through the homepage, timetable, intro offer, and booking hand-off, then come back.
+              These are fictional concept demonstrations, not&nbsp;client&nbsp;projects. Open a site,
+              move through the homepage, timetable, intro offer, and booking hand-off, then come
+              back.
             </p>
           </div>
         </Reveal>

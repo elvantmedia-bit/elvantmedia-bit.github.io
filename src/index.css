@@ -490,7 +490,12 @@ h3,
   background: rgba(255, 253, 249, 0.94);
   box-shadow: var(--shadow);
   transform-style: preserve-3d;
-  transition: transform 220ms var(--ease);
+  transition: transform 220ms var(--ease), box-shadow 220ms var(--ease), border-color 220ms var(--ease);
+}
+
+.hero.is-live .hero-card:hover {
+  border-color: rgba(37, 34, 31, 0.16);
+  box-shadow: 0 18px 42px rgba(26, 24, 22, 0.12);
 }
 
 .hero-card-kicker,
@@ -1296,6 +1301,8 @@ h3,
 
 .footer-legal {
   margin: 1.5rem 0 0;
+  max-width: 65ch;
+  text-wrap: pretty;
 }
 
 .sr-only {

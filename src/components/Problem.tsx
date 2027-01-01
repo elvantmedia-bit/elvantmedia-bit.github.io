@@ -17,7 +17,7 @@ export function Problem() {
             </h2>
             <p className="lede">
               Independent Pilates and yoga studios can feel exceptional in the room, then lose people
-              online because the site is hard to use.
+              online because the site is hard&nbsp;to&nbsp;use.
             </p>
           </div>
         </Reveal>
