@@ -32,15 +32,17 @@ export function Pricing() {
         <div className="price-grid">
           <Reveal>
             <article className="price-card featured">
-              <p className="price-kicker">Founding studio offer</p>
-              <h3>Website build</h3>
-              <p className="price">
-                £149 <span>one-off</span>
-              </p>
-              <p className="places">
-                First {FOUNDING.websitePlacesTotal} studios · {FOUNDING.websitePlacesRemaining} of{' '}
-                {FOUNDING.websitePlacesTotal} spaces remaining
-              </p>
+              <div className="price-intro">
+                <p className="price-kicker">Founding studio offer</p>
+                <h3>Website build</h3>
+                <p className="price">
+                  £149 <span>one-off</span>
+                </p>
+                <p className="places">
+                  First {FOUNDING.websitePlacesTotal} studios. {FOUNDING.websitePlacesRemaining} of{' '}
+                  {FOUNDING.websitePlacesTotal} spaces remaining.
+                </p>
+              </div>
               <a className="btn btn-light" href={LINKS.enquiry} target="_blank" rel="noreferrer">
                 Get your free website preview
               </a>
@@ -54,16 +56,18 @@ export function Pricing() {
 
           <Reveal>
             <article className="price-card">
-              <p className="price-kicker">Founding care offer</p>
-              <h3>Website Care</h3>
-              <p className="price">
-                £8.99<span>/month</span>
-              </p>
-              <p className="price-was">Standard price £19/month</p>
-              <p className="places">
-                First {FOUNDING.carePlacesTotal} studios · {FOUNDING.carePlacesRemaining} of{' '}
-                {FOUNDING.carePlacesTotal} spaces remaining
-              </p>
+              <div className="price-intro">
+                <p className="price-kicker">Founding care offer</p>
+                <h3>Website Care</h3>
+                <p className="price">
+                  £8.99<span>/month</span>
+                </p>
+                <p className="price-was">Standard price £19/month</p>
+                <p className="places">
+                  First {FOUNDING.carePlacesTotal} studios. {FOUNDING.carePlacesRemaining} of{' '}
+                  {FOUNDING.carePlacesTotal} spaces remaining.
+                </p>
+              </div>
               <a className="btn btn-secondary" href={LINKS.enquiry} target="_blank" rel="noreferrer">
                 Ask about Website Care
               </a>
@@ -78,10 +82,12 @@ export function Pricing() {
 
           <Reveal>
             <article className="price-card">
-              <p className="price-kicker">Optional extra</p>
-              <h3>Social media</h3>
-              <p className="price price-plain">Available separately</p>
-              <p className="price-was">Quoted before any work starts</p>
+              <div className="price-intro">
+                <p className="price-kicker">Optional extra</p>
+                <h3>Social media</h3>
+                <p className="price price-plain">Available separately</p>
+                <p className="price-was">Quoted before any work starts</p>
+              </div>
               <a className="btn btn-secondary" href={LINKS.enquiry} target="_blank" rel="noreferrer">
                 Enquire about social
               </a>
@@ -107,7 +113,7 @@ export function Pricing() {
           </button>
           {showDetail ? (
             <div className="include-grid" id="pricing-detail">
-              <div className="soft-panel" style={{ padding: '1.15rem' }}>
+              <div className="soft-panel">
                 <h3>Included in the £149 build</h3>
                 <ul>
                   {WEBSITE_INCLUDES.map((item) => (
@@ -115,7 +121,7 @@ export function Pricing() {
                   ))}
                 </ul>
               </div>
-              <div className="soft-panel" style={{ padding: '1.15rem' }}>
+              <div className="soft-panel">
                 <h3>Not included</h3>
                 <ul>
                   {WEBSITE_EXCLUDES.map((item) => (
@@ -131,14 +137,7 @@ export function Pricing() {
           <strong>Referral reward.</strong> If a studio you refer becomes a Website Care client, you
           receive one free month of Website Care.
         </div>
-        <p className="price-footnote">
-          Founding availability is updated by hand.{' '}
-          {FOUNDING.websitePlacesRemaining === FOUNDING.websitePlacesTotal &&
-          FOUNDING.carePlacesRemaining === FOUNDING.carePlacesTotal
-            ? 'Every founding place is currently open.'
-            : `${FOUNDING.websitePlacesRemaining} website spaces and ${FOUNDING.carePlacesRemaining} Website Care spaces remain.`}{' '}
-          Preview requests are free.
-        </p>
+        <p className="price-footnote">Preview requests are free.</p>
       </div>
     </section>
   )

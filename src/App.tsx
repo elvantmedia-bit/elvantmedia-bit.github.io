@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { Closing } from './components/Closing'
 import { ConceptWork } from './components/ConceptWork'
-import { CustomCursor } from './components/CustomCursor'
 import { Experience } from './components/Experience'
 import { FAQ } from './components/FAQ'
 import { Footer } from './components/Footer'
@@ -47,16 +46,10 @@ export default function App() {
       window.dispatchEvent(new Event('scroll'))
     }
     const frame = window.requestAnimationFrame(apply)
-    const hero = document.getElementById('top')
-    const observer = hero ? new ResizeObserver(() => apply()) : null
-    if (hero && observer) observer.observe(hero)
     const retry = window.setTimeout(apply, 480)
-    const stop = window.setTimeout(() => observer?.disconnect(), 1600)
     return () => {
       window.cancelAnimationFrame(frame)
       window.clearTimeout(retry)
-      window.clearTimeout(stop)
-      observer?.disconnect()
     }
   }, [concept, hash, legacyDemo])
 
@@ -73,8 +66,6 @@ export default function App() {
         >
           Skip to content
         </a>
-        <div className="grain" aria-hidden="true" />
-        <CustomCursor />
         <Suspense
           fallback={
             <div className="concept-site theme-reformer">
@@ -102,8 +93,6 @@ export default function App() {
       >
         Skip to content
       </a>
-      <div className="grain" aria-hidden="true" />
-      <CustomCursor />
       <Nav />
       <main id="main" tabIndex={-1}>
         <Hero />

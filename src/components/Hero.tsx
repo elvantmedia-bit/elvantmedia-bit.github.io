@@ -1,137 +1,206 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { LINKS } from '../content'
-import { useCanUseHero3D } from '../hooks/useCanUseHero3D'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
-import { CanvasGuard } from './CanvasGuard'
-import { StudioPhoto } from './StudioPhoto'
 
-const HeroScene = lazy(() =>
-  import('./HeroScene').then((module) => ({ default: module.HeroScene })),
-)
+const CARDS = [
+  {
+    kicker: 'Founding offer',
+    title: 'Website build',
+    copy: '£149 one-off for the first 5 studios.',
+  },
+  {
+    kicker: 'Timing',
+    title: 'About seven days',
+    copy: 'The usual aim is to launch in about seven days once we have your studio information.',
+  },
+  {
+    kicker: 'On a phone',
+    title: 'Clear to book',
+    copy: 'Timetable, intro offer, and booking link, clear on every\u00a0phone.',
+  },
+] as const
 
-export function Hero() {
+function useHeroMotion() {
   const reduced = usePrefersReducedMotion()
-  const can3d = useCanUseHero3D()
-  const heroRef = useRef<HTMLElement>(null)
-  const progressRef = useRef(0)
-  const [sceneReady, setSceneReady] = useState(false)
+  const [enabled, setEnabled] = useState(false)
 
   useEffect(() => {
-    if (!can3d || reduced) return
-
-    const update = () => {
-      const node = heroRef.current
-      if (!node) return
-      const rect = node.getBoundingClientRect()
-      const travel = Math.max(node.offsetHeight - window.innerHeight, 1)
-      const progress = Math.min(Math.max(-rect.top / travel, 0), 1)
-      progressRef.current = progress
-    }
-
+    const fine = window.matchMedia('(pointer: fine)')
+    const wide = window.matchMedia('(min-width: 768px)')
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const update = () => setEnabled(fine.matches && wide.matches && !motion.matches && !reduced)
     update()
-    window.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update)
+    fine.addEventListener('change', update)
+    wide.addEventListener('change', update)
+    motion.addEventListener('change', update)
     return () => {
-      window.removeEventListener('scroll', update)
-      window.removeEventListener('resize', update)
+      fine.removeEventListener('change', update)
+      wide.removeEventListener('change', update)
+      motion.removeEventListener('change', update)
     }
-  }, [can3d, reduced])
+  }, [reduced])
 
-  const cinematic = can3d && !reduced
+  return enabled
+}
+
+export function Hero() {
+  const motion = useHeroMotion()
+  const heroRef = useRef<HTMLElement>(null)
+  const target = useRef({ x: 0.62, y: 0.42 })
+  const current = useRef({ x: 0.62, y: 0.42 })
+  const frame = useRef(0)
+
+  useEffect(() => {
+    const node = heroRef.current
+    if (!node || !motion) {
+      node?.style.setProperty('--spot-x', '68%')
+      node?.style.setProperty('--spot-y', '38%')
+      node?.style.setProperty('--photo-x', '0px')
+      node?.style.setProperty('--photo-y', '0px')
+      return
+    }
+
+    const tick = () => {
+      current.current.x += (target.current.x - current.current.x) * 0.08
+      current.current.y += (target.current.y - current.current.y) * 0.08
+      const x = current.current.x
+      const y = current.current.y
+      node.style.setProperty('--spot-x', `${(x * 100).toFixed(2)}%`)
+      node.style.setProperty('--spot-y', `${(y * 100).toFixed(2)}%`)
+      const photoX = Math.max(-5, Math.min(5, (x - 0.5) * 10))
+      const photoY = Math.max(-4, Math.min(4, (y - 0.5) * 8))
+      node.style.setProperty('--photo-x', `${photoX.toFixed(2)}px`)
+      node.style.setProperty('--photo-y', `${photoY.toFixed(2)}px`)
+      frame.current = window.requestAnimationFrame(tick)
+    }
+
+    frame.current = window.requestAnimationFrame(tick)
+    return () => window.cancelAnimationFrame(frame.current)
+  }, [motion])
+
+  function handleMove(event: PointerEvent<HTMLElement>) {
+    if (!motion) return
+    const rect = event.currentTarget.getBoundingClientRect()
+    target.current = {
+      x: (event.clientX - rect.left) / rect.width,
+      y: (event.clientY - rect.top) / rect.height,
+    }
+  }
+
+  function handleLeave() {
+    target.current = { x: 0.62, y: 0.42 }
+  }
 
   return (
-    <section className={`hero ${cinematic ? 'is-cinematic' : ''}`} id="top" ref={heroRef}>
-      <div className="hero-pin">
-        {cinematic ? (
-          <div className="hero-backdrop">
-            <div className={`hero-poster ${sceneReady ? 'is-hidden' : ''}`}>
-              <StudioPhoto
-                name="hero-studio"
-                alt="Warm reformer studio with a row of reformers in soft daylight"
-                eager
-                sizes="100vw"
-              />
-            </div>
-            <CanvasGuard>
-              <Suspense fallback={null}>
-                <HeroScene progressRef={progressRef} onReady={() => setSceneReady(true)} />
-              </Suspense>
-            </CanvasGuard>
-            <div className="hero-grade" aria-hidden="true" />
-          </div>
-        ) : null}
+    <section
+      className={`hero ${motion ? 'is-live' : ''}`}
+      id="top"
+      ref={heroRef}
+      onPointerMove={handleMove}
+      onPointerLeave={handleLeave}
+    >
+      <div className="hero-photo" aria-hidden="true">
+        <picture>
+          <source
+            type="image/avif"
+            srcSet="./images/hero-studio-sm.avif 1280w, ./images/hero-studio.avif 2000w, ./images/hero-studio-lg.avif 3200w"
+            sizes="100vw"
+          />
+          <source
+            type="image/webp"
+            srcSet="./images/hero-studio-sm.webp 1280w, ./images/hero-studio.webp 2000w, ./images/hero-studio-lg.webp 3200w"
+            sizes="100vw"
+          />
+          <img
+            src="./images/hero-studio.webp"
+            alt=""
+            width={2000}
+            height={1333}
+            decoding="async"
+            fetchPriority="high"
+          />
+        </picture>
+      </div>
+      <div className="hero-wash" aria-hidden="true" />
+      <div className="hero-spot" aria-hidden="true" />
 
-        <div className="wrap hero-grid">
-          <div className="hero-copy">
-            <p className="eyebrow">Website studio · Pilates & yoga · UK</p>
-            <h1>
-              <span>Websites that move</span>{' '}
-              <span>
-                your studio <span className="italic-accent">forward.</span>
-              </span>
-            </h1>
-            <p className="lede">
-              Elvant Media builds websites for independent Pilates and yoga studios. Clear timetables,
-              a visible intro offer, and a simple path into the booking system you already use.
-            </p>
-            <div className="hero-actions">
-              <a className="btn btn-primary" href={LINKS.enquiry} target="_blank" rel="noreferrer">
-                Get your free website preview
-              </a>
-              <a className="btn btn-secondary" href="#concept-work">
-                Explore our work
-              </a>
-            </div>
-            <p className="hero-meta">
-              <span>Free personalised preview</span>
-              <span>Founding website build £149</span>
-              <span>No obligation to proceed</span>
-            </p>
+      <div className="wrap hero-grid">
+        <div className="hero-copy">
+          <p className="eyebrow">Website studio · Pilates & yoga · UK</p>
+          <h1>
+            <span>Websites that move</span>
+            <span>
+              your studio <span className="italic-accent">forward.</span>
+            </span>
+          </h1>
+          <p className="lede">
+            Elvant Media builds websites for independent Pilates and yoga studios. Clear timetables, a
+            visible intro offer, and a simple path into the booking system you already&nbsp;use.
+          </p>
+          <div className="hero-actions">
+            <a className="btn btn-primary" href={LINKS.enquiry} target="_blank" rel="noreferrer">
+              Get your free website preview
+            </a>
+            <a className="btn btn-secondary" href="#concept-work">
+              Explore our work
+            </a>
           </div>
-
-          {cinematic ? (
-            <div className="hero-visual-spacer" aria-hidden="true" />
-          ) : (
-            <div className="hero-visual">
-              <picture>
-                <source
-                  media="(max-width: 899px)"
-                  type="image/avif"
-                  srcSet="./images/hero-composite-mobile.avif"
-                />
-                <source
-                  media="(max-width: 899px)"
-                  type="image/webp"
-                  srcSet="./images/hero-composite-mobile.webp"
-                />
-                <source type="image/avif" srcSet="./images/hero-composite.avif" />
-                <img
-                  src="./images/hero-composite.webp"
-                  alt="Studio photograph with a laptop showing the Mira Reformer concept website"
-                  width={1600}
-                  height={1066}
-                  decoding="async"
-                />
-              </picture>
-              <p className="hero-caption">
-                Fictional concept website, not a client project
-              </p>
-            </div>
-          )}
+          <p className="hero-meta">
+            <span>Free personalised preview</span>
+            <span>Founding website build £149</span>
+            <span>No obligation to proceed</span>
+          </p>
         </div>
 
-        {cinematic ? (
-          <>
-            <p className="hero-caption">
-              Fictional concept website, not a client project
-            </p>
-            <p className="hero-scroll-hint" aria-hidden="true">
-              <span className="hero-scroll-line" />
-              Scroll
-            </p>
-          </>
-        ) : null}
+        <div className="hero-cards">
+          {CARDS.map((card) => (
+            <HeroCard key={card.title} {...card} interactive={motion} />
+          ))}
+        </div>
       </div>
+      <p className="wrap hero-note">Studio photograph used for atmosphere. Not a client project.</p>
     </section>
+  )
+}
+
+function HeroCard({
+  kicker,
+  title,
+  copy,
+  interactive,
+}: {
+  kicker: string
+  title: string
+  copy: string
+  interactive: boolean
+}) {
+  const ref = useRef<HTMLElement>(null)
+
+  function handleMove(event: PointerEvent<HTMLElement>) {
+    if (!interactive || !ref.current) return
+    const rect = ref.current.getBoundingClientRect()
+    const x = (event.clientX - rect.left) / rect.width - 0.5
+    const y = (event.clientY - rect.top) / rect.height - 0.5
+    const tiltY = Math.max(-3, Math.min(3, x * 6))
+    const tiltX = Math.max(-3, Math.min(3, -y * 6))
+    ref.current.style.transform = `perspective(900px) rotateY(${tiltY.toFixed(2)}deg) rotateX(${tiltX.toFixed(2)}deg) translateY(-4px)`
+  }
+
+  function handleLeave() {
+    if (!ref.current) return
+    ref.current.style.transform = ''
+  }
+
+  return (
+    <article
+      ref={ref}
+      className="hero-card"
+      onPointerMove={handleMove}
+      onPointerLeave={handleLeave}
+    >
+      <p className="hero-card-kicker">{kicker}</p>
+      <p className="hero-card-title">{title}</p>
+      <p>{copy}</p>
+    </article>
   )
 }

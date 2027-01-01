@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { CONCEPTS } from '../data/concepts'
 import type { StudioTheme } from '../data/studioDemo'
+import { StudioPhoto } from './StudioPhoto'
 
 const MIRA = CONCEPTS.reformer
 const PREVIEW_CLASSES = MIRA.classes.map(({ day, time, name, length }) => ({
@@ -15,25 +16,38 @@ export type PreviewMode = 'before' | 'after'
 
 const THEME_COPY: Record<
   StudioTheme,
-  { brand: string; place: string; headline: string; lede: string }
+  {
+    brand: string
+    place: string
+    headline: string
+    lede: string
+    image: 'reformers-warm' | 'yoga-studio' | 'mats-light'
+    imageAlt: string
+  }
 > = {
   reformer: {
     brand: 'Mira Reformer',
     place: 'Fictional studio · Bristol',
     headline: 'A quieter kind of strength.',
     lede: 'Reformer classes in a warm, considered room. The week’s timetable, a first-visit offer, and a clear way into booking.',
+    image: 'reformers-warm',
+    imageAlt: 'Warm reformer studio with a row of reformers in soft daylight',
   },
   botanical: {
     brand: 'Noor Heat',
     place: 'Fictional studio · Manchester',
     headline: 'Heat, quiet, and a clear first visit.',
     lede: 'Heated yoga classes, a readable timetable, and an intro offer that sits in plain view.',
+    image: 'yoga-studio',
+    imageAlt: 'Empty yoga studio with mats, blocks, and a circular wall installation',
   },
   loft: {
     brand: 'Field & Form',
     place: 'Fictional studio · Leeds',
     headline: 'Come as you are.',
     lede: 'A bright community yoga website with the week’s classes and a direct path to booking.',
+    image: 'mats-light',
+    imageAlt: 'People balancing on tiptoe on yoga mats in a bright studio',
   },
 }
 
@@ -106,15 +120,22 @@ export function StudioSitePreview({
 
       {view === 'home' ? (
         <div className="preview-hero">
-          <p className="preview-note">{copy.place}</p>
-          <h3>{copy.headline}</h3>
-          <p>{copy.lede}</p>
-          {onViewChange ? (
-            <button className="preview-cta" type="button" onClick={() => onViewChange('booking')}>
-              Book a class
-            </button>
-          ) : (
-            <span className="preview-cta">Book a class</span>
+          <div className="preview-hero-copy">
+            <p className="preview-place">{copy.place}</p>
+            <h3>{copy.headline}</h3>
+            <p>{copy.lede}</p>
+            {onViewChange ? (
+              <button className="preview-cta" type="button" onClick={() => onViewChange('booking')}>
+                Book a class
+              </button>
+            ) : (
+              <span className="preview-cta">Book a class</span>
+            )}
+          </div>
+          {compact ? null : (
+            <div className="preview-hero-media">
+              <StudioPhoto name={copy.image} alt={copy.imageAlt} sizes="(max-width: 900px) 100vw, 40vw" />
+            </div>
           )}
           <div className="preview-offer">
             <strong>New here?</strong>

@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react'
-import { useReveal } from '../hooks/useReveal'
 
 type RevealProps = {
   children: ReactNode
@@ -7,10 +6,5 @@ type RevealProps = {
 }
 
 export function Reveal({ children, className = '' }: RevealProps) {
-  const ref = useReveal<HTMLDivElement>()
-  return (
-    <div ref={ref} className={`reveal ${className}`}>
-      {children}
-    </div>
-  )
+  return <div className={`reveal ${className}`.trim()}>{children}</div>
 }

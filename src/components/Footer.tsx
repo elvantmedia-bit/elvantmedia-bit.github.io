@@ -12,7 +12,7 @@ export function Footer() {
             <p>Website studio for independent UK Pilates and yoga studios.</p>
           </div>
           <div>
-            <h2>Navigate</h2>
+            <p className="footer-label">Navigate</p>
             {NAV_LINKS.map((link) => (
               <a key={link.href} href={link.href}>
                 {link.label}
@@ -20,7 +20,7 @@ export function Footer() {
             ))}
           </div>
           <div>
-            <h2>Services</h2>
+            <p className="footer-label">Services</p>
             <a href="#services">Website design</a>
             <a href="#services">Website redesigns</a>
             <a href="#services">Booking integration</a>
@@ -28,7 +28,7 @@ export function Footer() {
             <a href="#pricing">Social media management</a>
           </div>
           <div>
-            <h2>Contact</h2>
+            <p className="footer-label">Contact</p>
             <a href={LINKS.email}>{LINKS.emailLabel}</a>
             <a href={LINKS.instagram} target="_blank" rel="noreferrer">
               {LINKS.instagramLabel}
