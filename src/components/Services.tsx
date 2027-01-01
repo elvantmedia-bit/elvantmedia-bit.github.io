@@ -34,9 +34,9 @@ function ServiceVisual({ kind }: { kind: (typeof KINDS)[number] }) {
   if (kind === 'timetable') {
     return (
       <div className="service-visual is-table" aria-hidden="true">
-        <span>07:00 Reformer</span>
-        <span>09:30 Slow flow</span>
-        <span>18:00 Yoga</span>
+        <span>07:00 Reformer foundations</span>
+        <span>09:30 Slow reformer</span>
+        <span>18:15 Evening reformer</span>
       </div>
     )
   }

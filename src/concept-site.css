@@ -1,0 +1,375 @@
+.concept-site {
+  min-height: 100vh;
+  color: var(--concept-ink);
+  background: var(--concept-bg);
+  font-family: var(--sans);
+}
+
+.concept-site.theme-reformer {
+  --concept-bg: #f6efe6;
+  --concept-paper: #fffaf3;
+  --concept-ink: #2a221c;
+  --concept-muted: #6a5b50;
+  --concept-accent: #b56a52;
+  --concept-line: rgba(42, 34, 28, 0.12);
+  --concept-btn: #2a221c;
+  --concept-btn-text: #f6efe6;
+}
+
+.concept-site.theme-hot-yoga {
+  --concept-bg: #14110f;
+  --concept-paper: #1d1916;
+  --concept-ink: #f3ebe3;
+  --concept-muted: #cbbfb3;
+  --concept-accent: #d4a574;
+  --concept-line: rgba(243, 235, 227, 0.14);
+  --concept-btn: #d4a574;
+  --concept-btn-text: #14110f;
+}
+
+.concept-site.theme-hot-yoga .concept-brand,
+.concept-site.theme-hot-yoga h1 {
+  letter-spacing: 0.01em;
+}
+
+.concept-site.theme-hot-yoga .concept-kicker {
+  letter-spacing: 0.28em;
+}
+
+.concept-site.theme-minimal-yoga {
+  --concept-bg: #fbfaf7;
+  --concept-paper: #ffffff;
+  --concept-ink: #1d2420;
+  --concept-muted: #5d675f;
+  --concept-accent: #6f7f6a;
+  --concept-line: rgba(29, 36, 32, 0.12);
+  --concept-btn: #1d2420;
+  --concept-btn-text: #fbfaf7;
+}
+
+.concept-site.theme-minimal-yoga .concept-hero {
+  padding-top: 3.4rem;
+}
+
+.concept-site.theme-minimal-yoga h1 {
+  font-weight: 400;
+  letter-spacing: -0.045em;
+}
+
+.concept-wrap {
+  width: min(1120px, calc(100% - 2.2rem));
+  margin-inline: auto;
+}
+
+.concept-banner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  padding: 0.7rem 1.1rem;
+  background: #25221f;
+  color: #f3eee6;
+  font-size: 0.82rem;
+}
+
+.concept-banner p,
+.concept-banner a {
+  margin: 0;
+}
+
+.concept-banner a {
+  color: #f3eee6;
+}
+
+.concept-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--concept-bg) 92%, transparent);
+  border-bottom: 1px solid var(--concept-line);
+  backdrop-filter: blur(14px);
+}
+
+.concept-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 4.2rem;
+  gap: 1rem;
+}
+
+.concept-brand {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  text-decoration: none;
+  color: var(--concept-ink);
+}
+
+.concept-nav {
+  display: none;
+  gap: 1.1rem;
+}
+
+.concept-nav a,
+.concept-mobile-nav a,
+.concept-text-link,
+.concept-switch a {
+  color: var(--concept-muted);
+  text-decoration: none;
+}
+
+.concept-nav a.is-active,
+.concept-nav a:hover,
+.concept-text-link:hover,
+.concept-switch a.is-active {
+  color: var(--concept-ink);
+}
+
+.concept-menu {
+  min-width: 4.4rem;
+  height: 2.5rem;
+  border: 1px solid var(--concept-line);
+  background: transparent;
+  color: var(--concept-ink);
+}
+
+.concept-mobile-nav {
+  display: grid;
+  gap: 0.85rem;
+  padding: 0.4rem 1.1rem 1.1rem;
+}
+
+.concept-mobile-nav a {
+  font-size: 1.1rem;
+}
+
+.concept-hero,
+.concept-section {
+  padding: 2.6rem 0 3.2rem;
+}
+
+.concept-hero-grid,
+.concept-split {
+  display: grid;
+  gap: 1.6rem;
+  align-items: center;
+}
+
+.concept-kicker {
+  margin: 0 0 0.8rem;
+  color: var(--concept-accent);
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.concept-site h1,
+.concept-site h2 {
+  margin: 0 0 0.9rem;
+  font-family: var(--serif);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.concept-site h1 {
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.concept-offer-page h1 {
+  font-size: clamp(2.15rem, 4.4vw, 3.35rem);
+  line-height: 1.05;
+}
+
+.concept-site h1 span {
+  display: block;
+}
+
+.concept-site h2 {
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+}
+
+.concept-lede,
+.concept-about p,
+.concept-offer-card p,
+.concept-footer p {
+  color: var(--concept-muted);
+  line-height: 1.65;
+}
+
+.concept-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.4rem;
+}
+
+.concept-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.9rem;
+  padding: 0.7rem 1.15rem;
+  border: 0;
+  background: var(--concept-btn);
+  color: var(--concept-btn-text);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.concept-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.concept-btn-ghost {
+  background: transparent;
+  color: var(--concept-ink);
+  border: 1px solid var(--concept-line);
+}
+
+.concept-hero-media,
+.concept-detail-media {
+  margin: 0;
+  overflow: hidden;
+  background: var(--concept-paper);
+}
+
+.concept-hero-media img,
+.concept-detail-media img {
+  width: 100%;
+  height: min(28rem, 70vw);
+  object-fit: cover;
+}
+
+.concept-offer-card,
+.concept-handoff,
+.concept-day {
+  padding: 1.2rem;
+  border: 1px solid var(--concept-line);
+  background: var(--concept-paper);
+}
+
+.concept-price {
+  margin: 0 0 0.7rem;
+  font-family: var(--serif);
+  font-size: 2.4rem;
+}
+
+.concept-class-list,
+.concept-day ul {
+  display: grid;
+  gap: 0.45rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.concept-class-list li:not(:has(> button)),
+.concept-day button,
+.concept-class-list button {
+  display: grid;
+  grid-template-columns: 3.6rem 1fr auto;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.7rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--concept-line);
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+
+.concept-class-list li:has(> button) {
+  padding: 0;
+  border: 0;
+}
+
+.concept-class-list button,
+.concept-day button {
+  cursor: pointer;
+}
+
+.concept-class-list button.is-selected,
+.concept-day button:hover,
+.concept-class-list button:hover {
+  color: var(--concept-accent);
+}
+
+.concept-class-list small {
+  display: block;
+  color: var(--concept-muted);
+  font-weight: 400;
+}
+
+.concept-days {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.6rem;
+}
+
+.concept-day h2 {
+  font-size: 1.2rem;
+}
+
+.concept-handoff {
+  margin-top: 1.2rem;
+}
+
+.concept-footer {
+  padding: 2rem 0 2.6rem;
+  border-top: 1px solid var(--concept-line);
+}
+
+.concept-footer-inner {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.concept-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.1rem;
+}
+
+.concept-site a:focus-visible,
+.concept-site button:focus-visible {
+  outline: 2px solid var(--concept-accent);
+  outline-offset: 3px;
+}
+
+@media (min-width: 800px) {
+  .concept-nav {
+    display: flex;
+  }
+
+  .concept-menu,
+  .concept-mobile-nav,
+  .concept-mobile-nav.is-open {
+    display: none;
+  }
+
+  .concept-hero-grid,
+  .concept-split,
+  .concept-footer-inner {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+
+  .concept-days {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 799px) {
+  .concept-class-list li:not(:has(> button)),
+  .concept-day button,
+  .concept-class-list button {
+    grid-template-columns: 3.4rem 1fr;
+  }
+
+  .concept-class-list em,
+  .concept-day em {
+    grid-column: 2;
+  }
+}

@@ -42,8 +42,8 @@ export function Footer() {
           </div>
         </div>
         <p className="footer-legal">
-          © 2026 Elvant Media · UK-wide · Concept demonstrations on this site are fictional and are
-          not client projects.
+          © 2027 Elvant Media · UK-wide · Concept demonstrations on this site are fictional and are
+          not client projects. Studio photographs are from Pexels.
         </p>
       </div>
     </footer>

@@ -2,6 +2,7 @@ import { Component, type ErrorInfo, type ReactNode } from 'react'
 
 type CanvasGuardProps = {
   children: ReactNode
+  fallback?: ReactNode
 }
 
 type CanvasGuardState = {
@@ -20,7 +21,7 @@ export class CanvasGuard extends Component<CanvasGuardProps, CanvasGuardState> {
   }
 
   render() {
-    if (this.state.failed) return null
+    if (this.state.failed) return this.props.fallback ?? null
     return this.props.children
   }
 }

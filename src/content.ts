@@ -10,7 +10,7 @@ export const LINKS = {
 export const NAV_LINKS = [
   { href: '#problem', label: 'The problem' },
   { href: '#services', label: 'What we do' },
-  { href: '#experience', label: 'The work' },
+  { href: '#concept-work', label: 'The work' },
   { href: '#how-it-works', label: 'How it works' },
   { href: '#pricing', label: 'Pricing' },
   { href: '#faq', label: 'FAQ' },
@@ -218,13 +218,7 @@ export const FAQS = [
   {
     question: 'What is the referral reward?',
     answer:
-      'If a studio you refer becomes a Website Care client, you receive one free month of the update plan.',
+      'If a studio you refer becomes a Website Care client, you receive one free month of Website Care.',
   },
 ] as const
 
-export const DEMO_CLASSES = [
-  { time: '07:00', name: 'Reformer foundations', length: '50 min' },
-  { time: '09:30', name: 'Slow flow', length: '60 min' },
-  { time: '12:15', name: 'Express reformer', length: '45 min' },
-  { time: '18:00', name: 'Evening yoga', length: '60 min' },
-] as const

@@ -41,12 +41,20 @@ export function useReveal<T extends HTMLElement>() {
       }
     }
 
+    const onFocus = () => {
+      node.classList.add('is-visible')
+      observer.disconnect()
+      window.removeEventListener('scroll', onScroll)
+    }
+
     observer.observe(node)
     window.addEventListener('scroll', onScroll, { passive: true })
+    node.addEventListener('focusin', onFocus)
     const timers = [120, 480, 1100].map((delay) => window.setTimeout(onScroll, delay))
     return () => {
       observer.disconnect()
       window.removeEventListener('scroll', onScroll)
+      node.removeEventListener('focusin', onFocus)
       timers.forEach((timer) => window.clearTimeout(timer))
     }
   }, [])

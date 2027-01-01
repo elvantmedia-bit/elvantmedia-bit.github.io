@@ -1,4 +1,5 @@
 import { lazy, Suspense, useState, type PointerEvent } from 'react'
+import { useCanUseHero3D } from '../hooks/useCanUseHero3D'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import { CanvasGuard } from './CanvasGuard'
 import { Reveal } from './Reveal'
@@ -17,9 +18,12 @@ const VIEWS: { id: PreviewView; label: string }[] = [
 
 export function Experience() {
   const reduced = usePrefersReducedMotion()
+  const can3d = useCanUseHero3D()
   const [view, setView] = useState<PreviewView>('home')
   const [mode, setMode] = useState<PreviewMode>('after')
-  const [device, setDevice] = useState<'desktop' | 'mobile'>('desktop')
+  const [device, setDevice] = useState<'desktop' | 'mobile'>(() =>
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 759px)').matches ? 'mobile' : 'desktop',
+  )
   const [tilt, setTilt] = useState({ x: 0, y: 0 })
 
   function handleMove(event: PointerEvent<HTMLDivElement>) {
@@ -111,11 +115,13 @@ export function Experience() {
             onPointerMove={handleMove}
             onPointerLeave={() => setTilt({ x: 0, y: 0 })}
           >
-            <CanvasGuard>
-              <Suspense fallback={null}>
-                <ShowcaseScene />
-              </Suspense>
-            </CanvasGuard>
+            {can3d && !reduced ? (
+              <CanvasGuard>
+                <Suspense fallback={null}>
+                  <ShowcaseScene />
+                </Suspense>
+              </CanvasGuard>
+            ) : null}
             <div className="device-rig" style={{ transform: rigTransform }}>
               {device === 'desktop' ? (
                 <>
@@ -153,7 +159,7 @@ export function Experience() {
           </div>
           <p className="section-label">
             Concept demonstration for a fictional studio. Not an existing client project.{' '}
-            <a href="#studio-demo">Open the studio website demo</a>
+            <a href="#concept-work">Open the concept studio sites</a>
           </p>
         </div>
       </div>

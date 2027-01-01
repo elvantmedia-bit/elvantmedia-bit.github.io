@@ -11,7 +11,9 @@ export function Problem() {
             <h2>
               The studio is ready.
               <br />
-              The website often <span className="italic-accent">is not.</span>
+              <span className="heading-keep">
+                The website often <span className="italic-accent">is&nbsp;not.</span>
+              </span>
             </h2>
             <p className="lede">
               Independent Pilates and yoga studios can feel exceptional in the room, then lose people

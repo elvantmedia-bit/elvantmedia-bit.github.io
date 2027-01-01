@@ -1,6 +1,14 @@
 import { useState } from 'react'
-import { DEMO_CLASSES } from '../content'
+import { CONCEPTS } from '../data/concepts'
 import type { StudioTheme } from '../data/studioDemo'
+
+const MIRA = CONCEPTS.reformer
+const PREVIEW_CLASSES = MIRA.classes.map(({ day, time, name, length }) => ({
+  day,
+  time,
+  name,
+  length,
+}))
 
 export type PreviewView = 'home' | 'timetable' | 'booking' | 'offer'
 export type PreviewMode = 'before' | 'after'
@@ -10,22 +18,22 @@ const THEME_COPY: Record<
   { brand: string; place: string; headline: string; lede: string }
 > = {
   reformer: {
-    brand: 'Solis Reformer',
-    place: 'Independent studio · London',
-    headline: 'Move with more ease this week.',
-    lede: 'Reformer and yoga classes, a clear timetable, and a first visit that is easy to book.',
+    brand: 'Mira Reformer',
+    place: 'Fictional studio · Bristol',
+    headline: 'A quieter kind of strength.',
+    lede: 'Reformer classes in a warm, considered room. The week’s timetable, a first-visit offer, and a clear way into booking.',
   },
   botanical: {
-    brand: 'Solis Botanical',
-    place: 'Independent studio · London',
-    headline: 'A calmer week starts here.',
-    lede: 'Garden-quiet yoga and reformer classes, with the timetable and first visit in plain view.',
+    brand: 'Noor Heat',
+    place: 'Fictional studio · Manchester',
+    headline: 'Heat, quiet, and a clear first visit.',
+    lede: 'Heated yoga classes, a readable timetable, and an intro offer that sits in plain view.',
   },
   loft: {
-    brand: 'Solis Loft',
-    place: 'Independent studio · London',
-    headline: 'Classes, times, and a clear way in.',
-    lede: 'A minimal studio website with the week’s classes and a direct path to booking.',
+    brand: 'Field & Form',
+    place: 'Fictional studio · Leeds',
+    headline: 'Come as you are.',
+    lede: 'A bright community yoga website with the week’s classes and a direct path to booking.',
   },
 }
 
@@ -52,7 +60,7 @@ export function StudioSitePreview({
     return (
       <div className="site-preview is-before" aria-label="Concept demonstration of an outdated studio website">
         <div className="preview-nav">
-          <span className="preview-brand">Solis Studio</span>
+          <span className="preview-brand">Mira Reformer</span>
           <span>Menu</span>
         </div>
         <div className="preview-panel before-mess">
@@ -60,7 +68,7 @@ export function StudioSitePreview({
           <div className="blob">Timetable.pdf (opens in a new tab)</div>
           <div className="blob">Prices maybe on Instagram</div>
           <div className="blob">Intro offer? Ask at reception</div>
-          <p className="preview-note">Concept demonstration · fictional studio, not a client</p>
+          <p className="preview-note">Concept demonstration · fictional studio, not a client project</p>
         </div>
       </div>
     )
@@ -110,12 +118,14 @@ export function StudioSitePreview({
           )}
           <div className="preview-offer">
             <strong>New here?</strong>
-            <p>Three classes for a first visit. Concept offer only.</p>
+            <p>
+              {MIRA.offerTitle} for {MIRA.offerPrice}. Concept offer only.
+            </p>
           </div>
           {compact ? null : (
             <ul className="class-list preview-mini-table">
-              {DEMO_CLASSES.slice(0, 3).map((item) => (
-                <li key={item.time}>
+              {PREVIEW_CLASSES.slice(0, 3).map((item) => (
+                <li key={`${item.day}-${item.time}-${item.name}`}>
                   <span>{item.time}</span>
                   <span>{item.name}</span>
                   <span>{item.length}</span>
@@ -131,8 +141,8 @@ export function StudioSitePreview({
           <h3>This week</h3>
           <p>A timetable students can scan on a phone.</p>
           <ul className="class-list">
-            {DEMO_CLASSES.map((item) => (
-              <li key={item.time}>
+            {PREVIEW_CLASSES.map((item) => (
+              <li key={`${item.day}-${item.time}-${item.name}`}>
                 <span>{item.time}</span>
                 <span>{item.name}</span>
                 <span>{item.length}</span>
@@ -167,8 +177,8 @@ export function StudioSitePreview({
               <h3>Book in two steps</h3>
               <p>Choose a class, then continue to the studio’s existing booking system.</p>
               <ul className="class-list">
-                {DEMO_CLASSES.slice(0, 3).map((item) => (
-                  <li key={item.time}>
+                {PREVIEW_CLASSES.slice(0, 3).map((item) => (
+                  <li key={`${item.day}-${item.time}-${item.name}`}>
                     <button
                       className={`class-choice ${selectedClass === item.name ? 'is-selected' : ''}`}
                       type="button"
@@ -200,8 +210,10 @@ export function StudioSitePreview({
           <h3>First visit</h3>
           <p>The introductory offer sits on the homepage, not in a forgotten highlight.</p>
           <div className="preview-offer">
-            <strong>Three classes</strong>
-            <p>A gentle start for new students. Fictional demonstration content.</p>
+            <strong>
+              {MIRA.offerTitle} · {MIRA.offerPrice}
+            </strong>
+            <p>{MIRA.offerCopy} Fictional demonstration content.</p>
           </div>
           {onViewChange ? (
             <button className="preview-cta" type="button" onClick={() => onViewChange('booking')}>
@@ -213,8 +225,8 @@ export function StudioSitePreview({
         </div>
       ) : null}
 
-      <p className="preview-note" style={{ padding: '0 0.95rem 0.9rem' }}>
-        Concept demonstration · fictional studio, not a client
+      <p className="preview-note">
+        Concept demonstration · fictional studio, not a client project
       </p>
     </div>
   )
