@@ -26,13 +26,16 @@ function useHeroMotion() {
 
   useEffect(() => {
     const wide = window.matchMedia('(min-width: 768px)')
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)')
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const update = () => setEnabled(wide.matches && !motion.matches && !reduced)
+    const update = () => setEnabled(wide.matches && fine.matches && !motion.matches && !reduced)
     update()
     wide.addEventListener('change', update)
+    fine.addEventListener('change', update)
     motion.addEventListener('change', update)
     return () => {
       wide.removeEventListener('change', update)
+      fine.removeEventListener('change', update)
       motion.removeEventListener('change', update)
     }
   }, [reduced])

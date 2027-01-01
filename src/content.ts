@@ -62,7 +62,7 @@ export const SERVICES = [
   {
     number: '04',
     title: 'Timetable presentation',
-    copy: 'Class times laid out so students can scan the week on a phone and know what to book.',
+    copy: 'Class times laid out so students can scan the week on a phone and know what to\u00a0book.',
   },
   {
     number: '05',
