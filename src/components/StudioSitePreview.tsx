@@ -3,13 +3,11 @@ import { CONCEPTS } from '../data/concepts'
 import type { StudioTheme } from '../data/studioDemo'
 import { StudioPhoto } from './StudioPhoto'
 
-const MIRA = CONCEPTS.reformer
-const PREVIEW_CLASSES = MIRA.classes.map(({ day, time, name, length }) => ({
-  day,
-  time,
-  name,
-  length,
-}))
+const THEME_STUDIO = {
+  reformer: CONCEPTS.reformer,
+  botanical: CONCEPTS['hot-yoga'],
+  loft: CONCEPTS['minimal-yoga'],
+} as const
 
 export type PreviewView = 'home' | 'timetable' | 'booking' | 'offer'
 export type PreviewMode = 'before' | 'after'
@@ -67,21 +65,38 @@ export function StudioSitePreview({
   onViewChange,
 }: StudioSitePreviewProps) {
   const copy = THEME_COPY[theme]
+  const studio = THEME_STUDIO[theme]
+  const previewClasses = studio.classes.map(({ day, time, name, length }) => ({
+    day,
+    time,
+    name,
+    length,
+  }))
   const [selectedClass, setSelectedClass] = useState<string | null>(null)
   const [bookingReady, setBookingReady] = useState(false)
 
   if (mode === 'before') {
     return (
       <div className="site-preview is-before" aria-label="Concept demonstration of an outdated studio website">
-        <div className="preview-nav">
+        <div className="preview-nav before-nav">
           <span className="preview-brand">Mira Reformer</span>
-          <span>Menu</span>
+          <span>Home · About · Classes · Prices · Gallery · Blog · Contact</span>
         </div>
         <div className="preview-panel before-mess">
-          <div className="blob">Welcome to our website!!! Classes sometimes. Call or DM.</div>
-          <div className="blob">Timetable.pdf (opens in a new tab)</div>
-          <div className="blob">Prices maybe on Instagram</div>
-          <div className="blob">Intro offer? Ask at reception</div>
+          <p className="before-kicker">Welcome to Mira Reformer Studio, Bristol</p>
+          <p>
+            We are a friendly reformer studio and we have been teaching for several years. Please read
+            this page carefully because class times, prices, parking, and first-visit notes are written
+            out in full below. If something is unclear, send a message and we will reply when we can.
+            Classes run most days, though the week can change, and the latest times are kept in a file
+            rather than on this homepage.
+          </p>
+          <p>
+            New students sometimes ask about a first class. Details are not listed here. Ask at
+            reception or check a recent Instagram post. Booking is by phone, direct message, or the
+            contact form further down the site.
+          </p>
+          <p className="before-file">Timetable_this_week.pdf · opens in a new tab</p>
           <p className="preview-note">Concept demonstration · fictional studio, not a client&nbsp;project</p>
         </div>
       </div>
@@ -140,12 +155,12 @@ export function StudioSitePreview({
           <div className="preview-offer">
             <strong>New here?</strong>
             <p>
-              {MIRA.offerTitle} for {MIRA.offerPrice}. Concept offer only.
+              {studio.offerTitle} for {studio.offerPrice}. Concept offer only.
             </p>
           </div>
           {compact ? null : (
             <ul className="class-list preview-mini-table">
-              {PREVIEW_CLASSES.slice(0, 3).map((item) => (
+              {previewClasses.slice(0, 3).map((item) => (
                 <li key={`${item.day}-${item.time}-${item.name}`}>
                   <span>{item.time}</span>
                   <span>{item.name}</span>
@@ -162,7 +177,7 @@ export function StudioSitePreview({
           <h3>This week</h3>
           <p>A timetable students can scan on a phone.</p>
           <ul className="class-list">
-            {PREVIEW_CLASSES.map((item) => (
+            {previewClasses.map((item) => (
               <li key={`${item.day}-${item.time}-${item.name}`}>
                 <span>{item.time}</span>
                 <span>{item.name}</span>
@@ -198,7 +213,7 @@ export function StudioSitePreview({
               <h3>Book in two steps</h3>
               <p>Choose a class, then continue to the studio’s existing booking system.</p>
               <ul className="class-list">
-                {PREVIEW_CLASSES.slice(0, 3).map((item) => (
+                {previewClasses.slice(0, 3).map((item) => (
                   <li key={`${item.day}-${item.time}-${item.name}`}>
                     <button
                       className={`class-choice ${selectedClass === item.name ? 'is-selected' : ''}`}
@@ -232,9 +247,9 @@ export function StudioSitePreview({
           <p>The introductory offer sits on the homepage, not in a forgotten highlight.</p>
           <div className="preview-offer">
             <strong>
-              {MIRA.offerTitle} · {MIRA.offerPrice}
+              {studio.offerTitle} · {studio.offerPrice}
             </strong>
-            <p>{MIRA.offerCopy} Fictional demonstration content.</p>
+            <p>{studio.offerCopy} Fictional demonstration content.</p>
           </div>
           {onViewChange ? (
             <button className="preview-cta" type="button" onClick={() => onViewChange('booking')}>
