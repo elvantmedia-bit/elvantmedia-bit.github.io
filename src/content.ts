@@ -57,7 +57,7 @@ export const SERVICES = [
   {
     number: '03',
     title: 'Booking integration',
-    copy: 'Links into the booking system you already use, such as Mindbody, Momence, or TeamUp, once we have confirmed your setup.',
+    copy: 'Links into the booking system you already\u00a0use, such as Mindbody, Momence, or TeamUp, once we have confirmed your setup.',
   },
   {
     number: '04',
@@ -80,7 +80,7 @@ export const STEPS = [
   {
     number: '01',
     title: 'Tell us about your studio',
-    copy: 'Share your classes, booking system, and how you want the studio to feel online.',
+    copy: 'Share your classes, booking system, and how you want the studio to feel\u00a0online.',
   },
   {
     number: '02',
@@ -135,7 +135,7 @@ export const WHY = [
   },
   {
     title: 'Design that matches the room',
-    copy: 'A studio website should feel as considered as the space itself, on a phone and on a desktop.',
+    copy: 'A studio website should feel as considered as the space itself, on a phone and on a\u00a0desktop.',
   },
   {
     title: 'Practical booking paths',

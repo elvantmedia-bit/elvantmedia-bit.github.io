@@ -82,7 +82,7 @@ export function StudioSitePreview({
           <div className="blob">Timetable.pdf (opens in a new tab)</div>
           <div className="blob">Prices maybe on Instagram</div>
           <div className="blob">Intro offer? Ask at reception</div>
-          <p className="preview-note">Concept demonstration · fictional studio, not a client project</p>
+          <p className="preview-note">Concept demonstration · fictional studio, not a client&nbsp;project</p>
         </div>
       </div>
     )
@@ -247,7 +247,7 @@ export function StudioSitePreview({
       ) : null}
 
       <p className="preview-note">
-        Concept demonstration · fictional studio, not a client project
+        Concept demonstration · fictional studio, not a client&nbsp;project
       </p>
     </div>
   )

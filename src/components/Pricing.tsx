@@ -17,8 +17,8 @@ export function Pricing() {
               stated <span className="italic-accent">plainly.</span>
             </h2>
             <p className="lede">
-              The website build is a one-off founding price. Website Care is optional. Social media
-              management is available separately.
+              The website build is a one-off founding price. Website Care is optional. Social
+              media&nbsp;management is available separately.
             </p>
           </div>
         </Reveal>
@@ -76,7 +76,7 @@ export function Pricing() {
                   <li key={item}>{item}</li>
                 ))}
               </ul>
-              <p className="price-note">Rolling monthly · 30 days’ notice · no setup fee</p>
+              <p className="price-note">Rolling monthly · 30 days’ notice · no setup&nbsp;fee</p>
             </article>
           </Reveal>
 
@@ -93,7 +93,7 @@ export function Pricing() {
               </a>
               <ul>
                 <li>Optional social media&nbsp;management</li>
-                <li>Not included in the website build</li>
+                <li>Not included in the website&nbsp;build</li>
                 <li>Not included in Website Care</li>
                 <li>Scope and price agreed before any work&nbsp;starts</li>
               </ul>
