@@ -34,7 +34,10 @@ export function StudioDetails() {
             <h2>
               The website should feel
               <br />
-              as considered as the <span className="italic-accent">room.</span>
+              as considered as{' '}
+              <span className="heading-keep">
+                the <span className="italic-accent">room.</span>
+              </span>
             </h2>
             <p className="lede">
               Photographs of studio rooms, equipment, and practice. These images set the atmosphere.
