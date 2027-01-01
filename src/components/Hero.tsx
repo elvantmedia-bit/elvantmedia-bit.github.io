@@ -131,8 +131,8 @@ export function Hero() {
             </span>
           </h1>
           <p className="lede">
-            Elvant Media builds websites for independent Pilates and yoga studios. Clear timetables, a
-            visible intro offer, and a simple path into the booking system you already&nbsp;use.
+            Elvant Media builds websites for independent Pilates and yoga studios. Clear timetables,
+            a&nbsp;visible intro offer, and a simple path into the booking system you already&nbsp;use.
           </p>
           <div className="hero-actions">
             <a className="btn btn-primary" href={LINKS.enquiry} target="_blank" rel="noreferrer">
